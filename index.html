@@ -20,10 +20,7 @@
 (() => {
   const nav = performance.getEntriesByType('navigation')[0];
   if (matchMedia('(prefers-reduced-motion:reduce)').matches || location.hash || (nav && nav.type === 'back_forward')) return;
-  // Plays on the first visit only. Add ?intro to the address to watch it again
-  if (!new URLSearchParams(location.search).has('intro')) {
-    try { if (localStorage.getItem('dart-intro')) return; localStorage.setItem('dart-intro', '1'); } catch (e) {}
-  }
+  // Plays every time the page is opened or refreshed
   const root = document.documentElement;
   root.classList.add('intro'); history.scrollRestoration = 'manual';
   setTimeout(() => root.classList.remove('intro'), 9000); // never leave the page covered
@@ -366,6 +363,19 @@ html:has(.sheet[open]){overflow:hidden}
 
 /* Dart strip in the main navy */
 .tape{background-color:var(--night)}
+/* Services: starting prices, and photo cards on phones */
+.svc .from{display:block;font-weight:700;font-size:17px;line-height:1.35;margin-top:4px;color:var(--deep)}
+.svc picture{display:contents}
+@media (max-width:760px){
+  .svc{display:grid;grid-template-columns:1fr 1fr;gap:30px 10px;margin-inline:calc(12px - var(--pad))}
+  .svc li,.svc li:last-child{border:0}
+  .svc a{display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:stretch;gap:12px;padding:0}
+  .svc img{width:100%;aspect-ratio:4/5;object-position:50% 40%}
+  .svc a>span{padding:0 8px}
+  .svc .n{font-size:21px;line-height:1.25}
+  .svc .d{font-size:15px;line-height:1.4}
+  .svc a:active img{opacity:.85}
+}
 </style>
 </head>
 <body>
@@ -410,12 +420,12 @@ html:has(.sheet[open]){overflow:hidden}
   <h2 class="h">Pick your<br>service</h2>
   <p class="text lead">Precise cuts, tidy beards and time to relax, all under one roof.</p>
   <ul class="svc">
-    <li><a href="https://www.dartbarbershop.ca/mens-haircuts"><span><span class="n">Haircuts</span><span class="d">Classic cuts and fades</span></span><img src="assets/thumb/haircuts.jpg" width="420" height="525" loading="lazy" alt=""></a></li>
-    <li><a href="https://www.dartbarbershop.ca/kids-haircuts"><span><span class="n">Kids &amp; youth</span><span class="d">Ages 0 to 15</span></span><img src="assets/thumb/kids.jpg" width="420" height="525" loading="lazy" alt=""></a></li>
-    <li><a href="https://www.dartbarbershop.ca/beard-trim"><span><span class="n">Beard</span><span class="d">Trims and line ups</span></span><img src="assets/thumb/beard.jpg" width="420" height="525" loading="lazy" alt=""></a></li>
-    <li><a href="https://www.dartbarbershop.ca/mens-haircuts"><span><span class="n">Cut + beard</span><span class="d">Both in one visit</span></span><img src="assets/thumb/combo.jpg" width="420" height="525" loading="lazy" alt=""></a></li>
-    <li><a href="https://www.dartbarbershop.ca/hair-colour"><span><span class="n">Colour</span><span class="d">Gray coverage and beard colour</span></span><img src="assets/thumb/colour.jpg" width="420" height="525" loading="lazy" alt=""></a></li>
-    <li><a href="https://www.dartbarbershop.ca/head-spa"><span><span class="n">Head spa</span><span class="d">Cleanse and massage</span></span><img src="assets/thumb/spa.jpg" width="420" height="525" loading="lazy" alt=""></a></li>
+    <li><a href="https://www.dartbarbershop.ca/mens-haircuts"><span><span class="n">Haircuts</span><span class="d">Classic cuts and fades</span><span class="from">From $25</span></span><picture><source media="(max-width:760px)" srcset="assets/card/haircuts-scissors.jpg"><img src="assets/thumb/haircuts-scissors.jpg" width="420" height="525" loading="lazy" alt=""></picture></a></li>
+    <li><a href="https://www.dartbarbershop.ca/kids-haircuts"><span><span class="n">Kids &amp; youth</span><span class="d">Ages 0 to 15</span><span class="from">From $25</span></span><picture><source media="(max-width:760px)" srcset="assets/card/kids.jpg"><img src="assets/thumb/kids.jpg" width="420" height="525" loading="lazy" alt=""></picture></a></li>
+    <li><a href="https://www.dartbarbershop.ca/beard-trim"><span><span class="n">Beard</span><span class="d">Trims and line ups</span><span class="from">From $10</span></span><picture><source media="(max-width:760px)" srcset="assets/card/beard.jpg"><img src="assets/thumb/beard.jpg" width="420" height="525" loading="lazy" alt=""></picture></a></li>
+    <li><a href="https://www.dartbarbershop.ca/mens-haircuts"><span><span class="n">Cut + beard</span><span class="d">Both in one visit</span><span class="from">From $45</span></span><picture><source media="(max-width:760px)" srcset="assets/card/combo.jpg"><img src="assets/thumb/combo.jpg" width="420" height="525" loading="lazy" alt=""></picture></a></li>
+    <li><a href="https://www.dartbarbershop.ca/hair-colour"><span><span class="n">Colour</span><span class="d">Gray coverage and beard colour</span><span class="from">From $30</span></span><picture><source media="(max-width:760px)" srcset="assets/card/colour.jpg"><img src="assets/thumb/colour.jpg" width="420" height="525" loading="lazy" alt=""></picture></a></li>
+    <li><a href="https://www.dartbarbershop.ca/head-spa"><span><span class="n">Head spa</span><span class="d">Cleanse and massage</span><span class="from">$50</span></span><picture><source media="(max-width:760px)" srcset="assets/card/spa.jpg"><img src="assets/thumb/spa.jpg" width="420" height="525" loading="lazy" alt=""></picture></a></li>
   </ul>
 </section>
 
