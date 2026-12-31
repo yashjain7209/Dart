@@ -554,7 +554,9 @@ footer.base{border-top:0}
 .insta h2{margin:0 var(--pad) 36px;text-align:center;font:800 clamp(28px,7.6vw,60px)/1.2 var(--brand);letter-spacing:-.018em;text-transform:uppercase}
 .insta h2 a{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:2px}
 .reel5 button{position:relative}
-.reel5 .play{position:absolute;left:50%;top:79%;width:76px;height:76px;margin:-38px 0 0 -38px;padding:20px;border-radius:50%;background:#fff;fill:var(--deep);opacity:var(--p,0);transition:scale .2s}
+/* Black layer over the middle photo, so it reads as a paused video */
+.reel5 button::after{content:"";position:absolute;inset:0;background:rgb(0 0 0/.45);opacity:var(--p,0);pointer-events:none}
+.reel5 .play{position:absolute;z-index:1;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;padding:20px;border-radius:50%;background:#fff;fill:var(--deep);opacity:var(--p,0);transition:scale .2s}
 @media (hover:hover){.reel5 button:hover .play{scale:1.08}}
 /* Common questions: no lines, just space */
 .faq details,.faq details:first-child{border:0}
