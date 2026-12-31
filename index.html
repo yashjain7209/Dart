@@ -533,6 +533,39 @@ footer.base{border-top:0}
 .crew h3{border-top:0;padding-top:0}
 /* Sections of the same colour overlap by a hair, so the dark page never shows between them */
 #services+#team,#team+#gallery,main+footer.base{position:relative;margin-top:-1.5px}
+/* Why Dart: a line icon beside each reason */
+#why .vals li{display:grid;grid-template-columns:auto 1fr;gap:0 20px;align-items:start;padding:22px 0 24px}
+#why .vals svg{width:40px;height:40px;fill:none;stroke:var(--deep);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+#why .vals b{line-height:40px;margin-bottom:6px}#why .vals div{text-wrap:balance}
+@media (min-width:761px){#why .vals li{gap:0 28px}#why .vals svg{width:52px;height:52px;stroke-width:1.25}#why .vals b{line-height:52px}}
+/* Reviews: bright blue cards, each reviewer's initial in a circle */
+.run li{background:var(--bright)}
+.run .by{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:12px;font-weight:700;font-size:16px}
+.run .by i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--deep);font:800 19px/1 var(--brand)}
+#why .vals{display:grid;gap:36px;margin-top:36px}
+#why .vals li,#why .vals li:first-child{border:0;padding:0}
+@media (min-width:761px){#why .vals{grid-template-columns:1fr 1fr;gap:56px clamp(32px,5vw,80px);margin-top:56px}}
+/* Shops: one shared button on every card, lined up along the bottom */
+.two li{display:flex;flex-direction:column}.two .pic{flex:none}
+.two .btn.more{margin-top:auto;width:100%;min-height:54px}.two .go{margin-bottom:18px}
+@media (min-width:761px){.two .btn.more{width:auto;align-self:flex-start;padding:0 40px}}
+/* Instagram: its own section, on a navy one step lighter than the reviews */
+.insta{margin:0;padding:clamp(64px,8vw,120px) 0;background:var(--deep);color:#fff}
+.insta h2{margin:0 var(--pad) 36px;text-align:center;font:800 clamp(28px,7.6vw,60px)/1.2 var(--brand);letter-spacing:-.018em;text-transform:uppercase}
+.insta h2 a{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:2px}
+.reel5 button{position:relative}
+.reel5 .play{position:absolute;left:50%;top:79%;width:76px;height:76px;margin:-38px 0 0 -38px;padding:20px;border-radius:50%;background:#fff;fill:var(--deep);opacity:var(--p,0);transition:scale .2s}
+@media (hover:hover){.reel5 button:hover .play{scale:1.08}}
+/* Common questions: no lines, just space */
+.faq details,.faq details:first-child{border:0}
+.faq summary{min-height:64px}
+/* Footer: the blue runs edge to edge so it starts clearly after the questions; smaller text, icons for shops and contact */
+footer.base{padding-top:0}
+.base .slab{margin:0 -12px;padding:clamp(48px,5vw,72px) var(--pad)}
+.base .slab h3{font-size:15px;padding-bottom:10px;margin-bottom:8px;border-bottom-width:1.5px}
+.base .slab li a{font-size:15px;gap:9px}
+.base .slab li svg{flex:none;width:18px;height:18px;fill:none;stroke:#8fc1ff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:360px){.base .slab li a{font-size:14px;gap:7px}}
 </style>
 </head>
 <body>
@@ -614,10 +647,10 @@ footer.base{border-top:0}
 <section class="sec cream" id="why">
   <h2 class="h">Why Dart</h2>
   <ul class="vals">
-    <li><b>Precision</b>Every detail matters, from the first line to the last check in the mirror.</li>
-    <li><b>Hospitality</b>Walk-ins are welcome. Booking ahead means a chair is ready for you.</li>
-    <li><b>Premium care</b>Add a head spa, scalp treatment or face wash to your cut.</li>
-    <li><b>Trust</b>You see the price before you sit down.</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Precision</b>Every detail matters, from the first line to the last check in the mirror.</div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.600l2.900-.700 2.200 9.100h7.400v3.200H6.800zM9 8.600h6.300V12M11.700 15.200v5.600M7.700 20.800h8M16.500 15.200l2.100 3.600h2.600"/></svg><div><b>Hospitality</b>Walk-ins are welcome. Booking ahead means a chair is ready for you.</div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.800c3.900 4.500 6.300 7.700 6.300 11.100a6.300 6.300 0 0 1-12.600 0c0-3.400 2.400-6.600 6.300-11.100zM9 14.200a3 3 0 0 0 3 3"/></svg><div><b>Premium care</b>Add a head spa, scalp treatment or face wash to your cut.</div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.800l7.500 2.800v5.600c0 4.700-3.100 8.100-7.500 10-4.400-1.900-7.500-5.300-7.500-10V5.600zM8.600 11.900l2.400 2.400 4.400-4.700"/></svg><div><b>Trust</b>You see the price before you sit down.</div></li>
   </ul>
 </section>
 
@@ -625,9 +658,13 @@ footer.base{border-top:0}
   <h2 class="h">What<br>clients say</h2>
   <p class="rate"><b>5.0</b><span class="five" role="img" aria-label="out of 5 stars"><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></span><span>32 reviews on Google</span></p>
   <!-- Google reviews, word for word -->
-  <div class="run" tabindex="0" role="group" aria-label="Client reviews from Google. Drag to move, tap to pause."><ul><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Got a low taper fade and absolutely loved the result! Clean, sharp, and perfectly done. Highly recommend!</blockquote><p class="by">John Lewis</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great service and attention to detail! Got my beard done and absolutely loved the results. Highly recommend this place!</blockquote><p class="by">Amrit Aulakh</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great experience and cut! Highly recommend.</blockquote><p class="by">Peter Boudreau</p></li><li><p class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</p><blockquote>Friendly staff. Good ethics and knows his stuff. Will definitely come back and recommend this place.</blockquote><p class="by">dj ango</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Best cut by Arsh. Very friendly environment. Must recommended</blockquote><p class="by">Sandeep Chouhan</p></li></ul><ul aria-hidden="true"><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Got a low taper fade and absolutely loved the result! Clean, sharp, and perfectly done. Highly recommend!</blockquote><p class="by">John Lewis</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great service and attention to detail! Got my beard done and absolutely loved the results. Highly recommend this place!</blockquote><p class="by">Amrit Aulakh</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great experience and cut! Highly recommend.</blockquote><p class="by">Peter Boudreau</p></li><li><p class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</p><blockquote>Friendly staff. Good ethics and knows his stuff. Will definitely come back and recommend this place.</blockquote><p class="by">dj ango</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Best cut by Arsh. Very friendly environment. Must recommended</blockquote><p class="by">Sandeep Chouhan</p></li></ul></div>
-  <!-- Placeholder photos: swap for client posts from @dartbarbershop -->
-  <div class="insta"><p>More on <a href="https://www.instagram.com/dartbarbershop">@dartbarbershop</a></p><ul class="reel5" aria-label="Photos from Dart"><li><button type="button" aria-label="Show photo 1 of 5"><img src="assets/insta/1.jpg" width="675" height="1200" loading="lazy" alt="Client smoothing back a finished cut"></button></li><li><button type="button" aria-label="Show photo 2 of 5"><img src="assets/insta/2.jpg" width="675" height="1200" loading="lazy" alt="Client running his hands through a finished cut"></button></li><li><button type="button" aria-label="Show photo 3 of 5"><img src="assets/insta/3.jpg" width="675" height="1200" loading="lazy" alt="Client with a finished cut and beard"></button></li><li><button type="button" aria-label="Show photo 4 of 5"><img src="assets/insta/4.jpg" width="675" height="1200" loading="lazy" alt="Client in the chair during a clipper cut"></button></li><li><button type="button" aria-label="Show photo 5 of 5"><img src="assets/insta/5.jpg" width="675" height="1200" loading="lazy" alt="Client with a swept-back cut"></button></li></ul></div>
+  <div class="run" tabindex="0" role="group" aria-label="Client reviews from Google. Drag to move, tap to pause."><ul><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Got a low taper fade and absolutely loved the result! Clean, sharp, and perfectly done. Highly recommend!</blockquote><p class="by"><i aria-hidden="true">J</i>John Lewis</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great service and attention to detail! Got my beard done and absolutely loved the results. Highly recommend this place!</blockquote><p class="by"><i aria-hidden="true">A</i>Amrit Aulakh</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great experience and cut! Highly recommend.</blockquote><p class="by"><i aria-hidden="true">P</i>Peter Boudreau</p></li><li><p class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</p><blockquote>Friendly staff. Good ethics and knows his stuff. Will definitely come back and recommend this place.</blockquote><p class="by"><i aria-hidden="true">D</i>dj ango</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Best cut by Arsh. Very friendly environment. Must recommended</blockquote><p class="by"><i aria-hidden="true">S</i>Sandeep Chouhan</p></li></ul><ul aria-hidden="true"><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Got a low taper fade and absolutely loved the result! Clean, sharp, and perfectly done. Highly recommend!</blockquote><p class="by"><i aria-hidden="true">J</i>John Lewis</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great service and attention to detail! Got my beard done and absolutely loved the results. Highly recommend this place!</blockquote><p class="by"><i aria-hidden="true">A</i>Amrit Aulakh</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great experience and cut! Highly recommend.</blockquote><p class="by"><i aria-hidden="true">P</i>Peter Boudreau</p></li><li><p class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</p><blockquote>Friendly staff. Good ethics and knows his stuff. Will definitely come back and recommend this place.</blockquote><p class="by"><i aria-hidden="true">D</i>dj ango</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Best cut by Arsh. Very friendly environment. Must recommended</blockquote><p class="by"><i aria-hidden="true">S</i>Sandeep Chouhan</p></li></ul></div>
+</section>
+
+<section class="insta" id="instagram">
+  <!-- Placeholder photos: swap for real clips from @dartbarbershop. Until then the play button opens Instagram -->
+  <h2>More on<br><a href="https://www.instagram.com/dartbarbershop">@dartbarbershop</a></h2>
+  <ul class="reel5" aria-label="Photos from Dart"><li><button type="button" aria-label="Show photo 1 of 5"><img src="assets/insta/1.jpg" width="675" height="1200" loading="lazy" alt="Client smoothing back a finished cut"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.600v12.800l10.500-6.400z"/></svg></button></li><li><button type="button" aria-label="Show photo 2 of 5"><img src="assets/insta/2.jpg" width="675" height="1200" loading="lazy" alt="Client running his hands through a finished cut"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.600v12.800l10.500-6.400z"/></svg></button></li><li><button type="button" aria-label="Show photo 3 of 5"><img src="assets/insta/3.jpg" width="675" height="1200" loading="lazy" alt="Client with a finished cut and beard"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.600v12.800l10.500-6.400z"/></svg></button></li><li><button type="button" aria-label="Show photo 4 of 5"><img src="assets/insta/4.jpg" width="675" height="1200" loading="lazy" alt="Client in the chair during a clipper cut"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.600v12.800l10.500-6.400z"/></svg></button></li><li><button type="button" aria-label="Show photo 5 of 5"><img src="assets/insta/5.jpg" width="675" height="1200" loading="lazy" alt="Client with a swept-back cut"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.600v12.800l10.500-6.400z"/></svg></button></li></ul>
 </section>
 
 <section class="sec cream places" id="visit">
@@ -638,12 +675,15 @@ footer.base{border-top:0}
       <img class="pic" src="assets/shops/bedford.jpg" width="736" height="1103" loading="lazy" draggable="false" alt="Black leather barber chairs in front of a wooden counter and shelves">
       <p class="over">Dart Barbershop, Bedford</p>
       <h3>620 Nine Mile Dr, Unit 102</h3>
-      <div class="go"><a href="https://book.dartbarbershop.ca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v15H4zM4 10h16M8.5 3v4.5M15.5 3v4.5M9 15.2l2.2 2.1 4-4.1"/></svg><span>Book now</span></a><a href="https://www.google.com/maps?cid=3955782293712256323"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c4.4-4.6 6.8-8 6.8-11.2a6.8 6.8 0 0 0-13.6 0c0 3.200 2.400 6.600 6.800 11.200z"/><circle cx="12" cy="10" r="2.500"/></svg><span>Get directions</span></a><a href="tel:+19022298546"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.300 3.500H5A1.500 1.500 0 0 0 3.500 5.100 16.500 16.500 0 0 0 18.900 20.500a1.500 1.500 0 0 0 1.600-1.500v-3.300l-4.700-1.700-1.900 2.300a13 13 0 0 1-6.200-6.200l2.300-1.900z"/></svg><span>902-229-8546</span></a></div>
+      <div class="go"><a href="https://book.dartbarbershop.ca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v15H4zM4 10h16M8.5 3v4.5M15.5 3v4.5M9 15.2l2.2 2.1 4-4.1"/></svg><span>Book now</span></a><a href="https://www.google.com/maps?cid=3955782293712256323"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c4.4-4.6 6.8-8 6.8-11.2a6.8 6.8 0 0 0-13.6 0c0 3.200 2.400 6.600 6.800 11.200z"/><circle cx="12" cy="10" r="2.500"/></svg><span>Get directions</span></a></div>
+      <a class="btn more" href="https://www.dartbarbershop.ca/barber-bedford-ns" aria-label="View details, Bedford">View details</a>
     </li>
     <li>
       <!-- Stand-in photo: swap for a real one of the Halifax shop -->
       <div class="pic soon"><p>Coming<br>soon</p></div>
       <p class="over">Dart Barbershop, Downtown Halifax</p>
+      <h3>Address to be announced</h3>
+      <a class="btn more" href="https://www.dartbarbershop.ca/downtownhalifax" aria-label="View details, Downtown Halifax">View details</a>
     </li>
   </ul>
 </section>
@@ -659,8 +699,8 @@ footer.base{border-top:0}
   <nav class="slab" aria-label="Footer">
     <div><h3>Services</h3><ul><li><a href="https://www.dartbarbershop.ca/mens-haircuts">Haircuts</a></li><li><a href="https://www.dartbarbershop.ca/kids-haircuts">Kids &amp; youth</a></li><li><a href="https://www.dartbarbershop.ca/beard-trim">Beard</a></li><li><a href="https://www.dartbarbershop.ca/hair-colour">Colour</a></li><li><a href="https://www.dartbarbershop.ca/head-spa">Head spa</a></li><li><a href="https://www.dartbarbershop.ca/pricing">Prices</a></li></ul></div>
     <div><h3>Dart</h3><ul><li><a href="https://www.dartbarbershop.ca/about">About</a></li><li><a href="https://www.dartbarbershop.ca/styles">Gallery</a></li><li><a href="https://www.dartbarbershop.ca/careers">Careers</a></li><li><a href="https://www.dartbarbershop.ca/faq">FAQ</a></li><li><a href="https://www.dartbarbershop.ca/privacy-policy">Privacy policy</a></li></ul></div>
-    <div><h3>Our shops</h3><ul><li><a href="#visit">Bedford</a></li><li><a href="https://www.dartbarbershop.ca/downtownhalifax">Downtown Halifax</a></li></ul></div>
-    <div><h3>Contact</h3><ul><li><a href="tel:+19022298546">902-229-8546</a></li><li><a href="mailto:hello@dartbarbershop.ca">Email us</a></li><li><a href="https://www.instagram.com/dartbarbershop">Instagram</a></li></ul></div>
+    <div><h3>Our shops</h3><ul><li><a href="#visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c4.4-4.6 6.8-8 6.8-11.2a6.8 6.8 0 0 0-13.6 0c0 3.200 2.400 6.600 6.800 11.200z"/><circle cx="12" cy="10" r="2.500"/></svg>Bedford</a></li><li><a href="https://www.dartbarbershop.ca/downtownhalifax"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c4.4-4.6 6.8-8 6.8-11.2a6.8 6.8 0 0 0-13.6 0c0 3.200 2.400 6.600 6.800 11.200z"/><circle cx="12" cy="10" r="2.500"/></svg>Downtown Halifax</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a href="tel:+19022298546"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.500h3.600l1.800 4.600-2.300 1.700a12 12 0 0 0 6.100 6.100l1.700-2.300 4.600 1.800V19a1.800 1.800 0 0 1-1.900 1.800C10.500 20.300 3.700 13.500 3.200 5.400A1.800 1.800 0 0 1 5 3.500z"/></svg>902-229-8546</a></li><li><a href="mailto:hello@dartbarbershop.ca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5.500h17v13h-17zM3.500 6.500l8.500 6.500 8.500-6.500"/></svg>Email us</a></li><li><a href="https://www.instagram.com/dartbarbershop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><path d="M16.900 7.100h.01"/></svg>Instagram</a></li></ul></div>
   </nav>
   <!-- Coupon parked for now: remove this comment to bring it back
   <div class="offer">
@@ -843,13 +883,18 @@ footer.base{border-top:0}
   const spot = c => c.offsetLeft - strip.offsetLeft + c.offsetWidth / 2 - strip.clientWidth / 2;
   const size = () => { queued = false; for (const c of cards) {
     const away = Math.min(1, Math.abs(spot(c) - strip.scrollLeft) / c.offsetWidth);
-    c.firstElementChild.style.setProperty('--s', (1 - away * .14).toFixed(3)); } };
+    c.firstElementChild.style.setProperty('--s', (1 - away * .14).toFixed(3));
+    c.firstElementChild.style.setProperty('--p', Math.max(0, 1 - away * 2).toFixed(2)); } };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(size); } };
   let now = cards[2];
   const rest = () => { strip.scrollLeft = spot(now); size(); };
   strip.addEventListener('scroll', ask, {passive: true});
   strip.addEventListener('scrollend', () => { now = cards.reduce((a, b) => Math.abs(spot(b) - strip.scrollLeft) < Math.abs(spot(a) - strip.scrollLeft) ? b : a); });
-  cards.forEach(c => c.firstElementChild.addEventListener('click', () => strip.scrollTo({left: spot(c), behavior: calm.matches ? 'auto' : 'smooth'})));
+  // Side photos slide to the middle; the middle one, with the play button, opens Instagram
+  cards.forEach(c => c.firstElementChild.addEventListener('click', () => {
+    if (Math.abs(spot(c) - strip.scrollLeft) < 12) return void open('https://www.instagram.com/dartbarbershop', '_blank', 'noopener');
+    strip.scrollTo({left: spot(c), behavior: calm.matches ? 'auto' : 'smooth'});
+  }));
   new ResizeObserver(rest).observe(strip); rest();
 })();
 
