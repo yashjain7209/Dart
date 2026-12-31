@@ -489,7 +489,7 @@ footer.base{display:block;position:relative;isolation:isolate;overflow:hidden;pa
 .two{display:flex;gap:12px;list-style:none;margin:32px calc(-1*var(--pad)) 0;padding:0 var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
 .two::-webkit-scrollbar{display:none}
 .two li{flex:none;width:calc(100vw - var(--pad) - 12px - max(20px,5vw));scroll-snap-align:start}
-@media (min-width:761px){.two{gap:20px}.two li{width:calc(100vw - var(--pad) - 20px - 5vw)}.two .pic{aspect-ratio:2/1;max-height:76vh}.two img.pic{object-position:50% 52%}}
+@media (min-width:761px){.two{gap:20px}.two li{width:calc(100vw - var(--pad) - 20px - 5vw)}.two .pic{aspect-ratio:2/1;max-height:76vh}.two img.pic{object-position:50% 62%}}
 @media (hover:hover) and (pointer:fine){.two,.crew{cursor:grab}}
 .two.pull,.crew.pull{cursor:grabbing;scroll-snap-type:none;user-select:none;-webkit-user-select:none}
 /* Matching interactions: photos open, reasons light up, answers unfold, a dart draws the footer logo */
@@ -498,6 +498,27 @@ footer.base{display:block;position:relative;isolation:isolate;overflow:hidden;pa
 .throw i{position:absolute;left:0;top:44%;width:34%;aspect-ratio:104/15;background:url(assets/brand/dart-white.svg) center/contain no-repeat;opacity:0;pointer-events:none}
 .faq details{overflow:clip}.faq summary::after{transition:rotate .35s cubic-bezier(.2,.8,.2,1)}
 .faq details[open]:not(.shutting) summary::after{rotate:180deg}
+.two .soon{background:linear-gradient(rgb(0 0 0/.58),rgb(0 0 0/.58)),url(assets/shops/halifax.jpg) 50% 62%/cover no-repeat #000}
+/* Shop links: one bar, three equal parts, as wide as the photo on phones */
+.two .go{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:20px 0 0;border:1.5px solid var(--deep)}
+.two .go a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:82px;padding:12px 4px;color:var(--deep);font-weight:700;font-size:14px;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.two .go a+a{border-left:1.5px solid var(--deep)}
+.two .go svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.two .go a:active{background:var(--deep);color:#fff}
+@media (hover:hover){.two .go a:hover{background:var(--deep);color:#fff}}
+@media (max-width:760px){.two .go{grid-template-columns:.86fr 1.05fr 1.09fr}.two .go a{font-size:13.5px;letter-spacing:-.005em}}
+@media (max-width:374px){.two .go{grid-template-columns:1fr 1fr}.two .go a:last-child{grid-column:1/-1;flex-direction:row;min-height:54px;border-left:0;border-top:1.5px solid var(--deep)}}
+@media (min-width:761px){.two .go{max-width:620px}.two .go a{flex-direction:row;gap:10px;min-height:60px;font-size:16px}}
+.shot{position:relative}
+/* White to blue: the whole screen changes colour when the gallery arrives */
+.shots .sec{padding-top:clamp(72px,9vw,150px)}
+.shots.flips{position:relative;z-index:2;margin-top:-2px;background:#fff}.shots.flips .sec{background:none}
+#why{position:relative;z-index:3}
+.flood{position:fixed;z-index:-1;inset:0 0 -120px;background:var(--royal);opacity:0;pointer-events:none;transition:opacity .4s ease-out,background-color .4s}
+.lamp .flood{opacity:1;background:var(--night);pointer-events:auto;transition:opacity .35s ease-out,background-color .75s ease-in-out}.gone .flood{visibility:hidden}
+.flips .sec,.flips .grid{translate:0 var(--rise,0);opacity:0;transform:translateY(48px);transition:opacity .15s,transform 0s .15s}
+.flips.lamp .sec,.flips.lamp .grid{opacity:1;transform:none;transition:opacity .35s .3s,transform .7s .3s cubic-bezier(.16,1,.3,1)}
+.flips.lamp .grid{transition-delay:.36s}
 </style>
 </head>
 <body>
@@ -558,12 +579,12 @@ footer.base{display:block;position:relative;isolation:isolate;overflow:hidden;pa
   <h2 class="h">Meet the<br>barbers</h2>
   <ul class="crew" tabindex="0" aria-label="Our barbers">
     <li><div class="pic"><span class="tag">Bedford</span><img src="assets/team/barber-1.jpg" width="700" height="875" loading="lazy" alt="Dart barber combing and cutting a client's hair"></div><h3>Name here</h3><p>Role here</p></li>
-    <li><div class="pic wait"><span class="tag">Bedford</span><svg viewBox="311 474 458 132" aria-hidden="true"><use href="#dartmark"/></svg><small>Photo to come</small></div><h3>Name here</h3><p>Role here</p></li>
-    <li><div class="pic wait"><span class="tag">Bedford</span><svg viewBox="311 474 458 132" aria-hidden="true"><use href="#dartmark"/></svg><small>Photo to come</small></div><h3>Name here</h3><p>Role here</p></li>
+    <li><div class="pic"><span class="tag">Bedford</span><img src="assets/team/barber-2.jpg" width="840" height="1050" loading="lazy" alt="Barber in a black cap and clear glasses, arms crossed"></div><h3>Name here</h3><p>Role here</p></li>
+    <li><div class="pic"><span class="tag">Bedford</span><img src="assets/team/barber-3.jpg" width="840" height="1050" loading="lazy" alt="Smiling barber in a black T-shirt"></div><h3>Name here</h3><p>Role here</p></li>
   </ul>
 </section>
 
-<section class="shots">
+<section class="shots" id="gallery">
   <div class="sec"><h2 class="h">Fresh from<br>the chair</h2><a class="under" href="https://www.instagram.com/dartbarbershop">Follow @dartbarbershop</a></div>
   <div class="grid">
     <span class="shot"><img src="assets/page/g1.jpg" width="1000" height="1500" loading="lazy" alt="Swept-back cut with a short, tidy beard"></span>
@@ -588,7 +609,6 @@ footer.base{display:block;position:relative;isolation:isolate;overflow:hidden;pa
   <p class="rate"><b>5.0</b><span class="five" role="img" aria-label="out of 5 stars"><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></span><span>32 reviews on Google</span></p>
   <!-- Google reviews, word for word -->
   <div class="run" tabindex="0" role="group" aria-label="Client reviews from Google. Drag to move, tap to pause."><ul><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Got a low taper fade and absolutely loved the result! Clean, sharp, and perfectly done. Highly recommend!</blockquote><p class="by">John Lewis</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great service and attention to detail! Got my beard done and absolutely loved the results. Highly recommend this place!</blockquote><p class="by">Amrit Aulakh</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great experience and cut! Highly recommend.</blockquote><p class="by">Peter Boudreau</p></li><li><p class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</p><blockquote>Friendly staff. Good ethics and knows his stuff. Will definitely come back and recommend this place.</blockquote><p class="by">dj ango</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Best cut by Arsh. Very friendly environment. Must recommended</blockquote><p class="by">Sandeep Chouhan</p></li></ul><ul aria-hidden="true"><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Got a low taper fade and absolutely loved the result! Clean, sharp, and perfectly done. Highly recommend!</blockquote><p class="by">John Lewis</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great service and attention to detail! Got my beard done and absolutely loved the results. Highly recommend this place!</blockquote><p class="by">Amrit Aulakh</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great experience and cut! Highly recommend.</blockquote><p class="by">Peter Boudreau</p></li><li><p class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</p><blockquote>Friendly staff. Good ethics and knows his stuff. Will definitely come back and recommend this place.</blockquote><p class="by">dj ango</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Best cut by Arsh. Very friendly environment. Must recommended</blockquote><p class="by">Sandeep Chouhan</p></li></ul></div>
-  <div class="acts"><a class="btn" href="https://www.google.com/maps?cid=3955782293712256323">Read our Google reviews</a><a class="under" href="https://g.page/r/CUO9f5kJw-U2EAI/review">Leave a review</a></div>
   <!-- Placeholder photos: swap for client posts from @dartbarbershop -->
   <div class="insta"><p>More on <a href="https://www.instagram.com/dartbarbershop">@dartbarbershop</a></p><ul class="reel5" aria-label="Photos from Dart"><li><button type="button" aria-label="Show photo 1 of 5"><img src="assets/insta/1.jpg" width="675" height="1200" loading="lazy" alt="Client smoothing back a finished cut"></button></li><li><button type="button" aria-label="Show photo 2 of 5"><img src="assets/insta/2.jpg" width="675" height="1200" loading="lazy" alt="Client running his hands through a finished cut"></button></li><li><button type="button" aria-label="Show photo 3 of 5"><img src="assets/insta/3.jpg" width="675" height="1200" loading="lazy" alt="Client with a finished cut and beard"></button></li><li><button type="button" aria-label="Show photo 4 of 5"><img src="assets/insta/4.jpg" width="675" height="1200" loading="lazy" alt="Client in the chair during a clipper cut"></button></li><li><button type="button" aria-label="Show photo 5 of 5"><img src="assets/insta/5.jpg" width="675" height="1200" loading="lazy" alt="Client with a swept-back cut"></button></li></ul></div>
 </section>
@@ -597,12 +617,14 @@ footer.base{display:block;position:relative;isolation:isolate;overflow:hidden;pa
   <h2 class="h">Our shops</h2>
   <ul class="two" tabindex="0" aria-label="Our shops, swipe sideways">
     <li>
-      <img class="pic" src="assets/page/visit.jpg" width="1500" height="1874" loading="lazy" draggable="false" alt="Client smoothing back a fresh cut beside a lit mirror">
+      <!-- Stand-in photo: swap for a real one of the Bedford shop before launch -->
+      <img class="pic" src="assets/shops/bedford.jpg" width="736" height="1103" loading="lazy" draggable="false" alt="Black leather barber chairs in front of a wooden counter and shelves">
       <p class="over">Dart Barbershop, Bedford</p>
       <h3>620 Nine Mile Dr, Unit 102</h3>
-      <div class="go"><a class="under" href="https://book.dartbarbershop.ca/">Book now</a><a class="under" href="https://www.google.com/maps?cid=3955782293712256323">Get directions</a><a class="under" href="tel:+19022298546">902-229-8546</a></div>
+      <div class="go"><a href="https://book.dartbarbershop.ca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v15H4zM4 10h16M8.5 3v4.5M15.5 3v4.5M9 15.2l2.2 2.1 4-4.1"/></svg><span>Book now</span></a><a href="https://www.google.com/maps?cid=3955782293712256323"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c4.4-4.6 6.8-8 6.8-11.2a6.8 6.8 0 0 0-13.6 0c0 3.200 2.400 6.600 6.800 11.200z"/><circle cx="12" cy="10" r="2.500"/></svg><span>Get directions</span></a><a href="tel:+19022298546"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.300 3.500H5A1.500 1.500 0 0 0 3.500 5.100 16.500 16.500 0 0 0 18.900 20.500a1.500 1.500 0 0 0 1.600-1.500v-3.300l-4.700-1.700-1.900 2.300a13 13 0 0 1-6.200-6.200l2.300-1.900z"/></svg><span>902-229-8546</span></a></div>
     </li>
     <li>
+      <!-- Stand-in photo: swap for a real one of the Halifax shop -->
       <div class="pic soon"><p>Coming<br>soon</p></div>
       <p class="over">Dart Barbershop, Downtown Halifax</p>
     </li>
@@ -959,20 +981,27 @@ document.querySelectorAll('.two,.crew').forEach(row => {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const all = q => [...document.querySelectorAll(q)], cap = n => Math.min(1, Math.max(0, n));
 
-  // Haircut photos open out and settle; reasons light up one by one, like the About text
-  const shots = all('.shot'), rows = all('#why .vals li'); let due = 0;
+  // Reasons light up one by one, like the About text
+  const rows = all('#why .vals li'); let due = 0;
   const scene = () => {
-    due = 0; const h = innerHeight, side = innerWidth > 760;
-    shots.forEach((s, i) => {
-      const b = s.getBoundingClientRect(); if (b.top > h * 1.2 || b.bottom < -h * .2) return;
-      const p = cap((h * (side ? 1 - i * .05 : 1) - b.top) / (h * .55)), e = 1 - (1 - p) ** 3;
-      s.style.clipPath = e < 1 ? `inset(${(1 - e) * 12}% ${(1 - e) * 9}% 0)` : '';
-      s.firstElementChild.style.transform = e < 1 ? `scale(${1 + (1 - e) * .16})` : '';
-    });
+    due = 0; const h = innerHeight;
     rows.forEach(r => { const b = r.getBoundingClientRect(); r.style.opacity = (.2 + .8 * cap((h * .9 - b.top) / (h * .2))).toFixed(3); });
   };
   const ask = () => { if (!due) due = requestAnimationFrame(scene); };
   addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask); scene();
+
+  // White to blue: the whole screen changes colour when the gallery arrives, and back again
+  const room = document.querySelector('#gallery'), sheet = document.createElement('i');
+  sheet.className = 'flood'; sheet.setAttribute('aria-hidden', 'true'); room.prepend(sheet); room.classList.add('flips');
+  let blue = false;
+  const watch = () => {
+    const b = room.getBoundingClientRect(), top = b.top / innerHeight;
+    blue = top < (blue ? .78 : .7);
+    // the title and photos ride up with the change, then ease back into place as you scroll
+    room.style.setProperty('--rise', -Math.max(0, Math.min(top, 1)) * innerHeight * .5 + 'px');
+    room.classList.toggle('lamp', blue); room.classList.toggle('gone', b.bottom < 0);
+  };
+  watch(); addEventListener('scroll', watch, {passive: true}); addEventListener('resize', watch);
 
   // Answers unfold and fold away
   all('.faq details').forEach(d => {
