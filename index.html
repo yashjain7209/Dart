@@ -376,6 +376,102 @@ html:has(.sheet[open]){overflow:hidden}
   .svc .d{font-size:15px;line-height:1.4}
   .svc a:active img{opacity:.85}
 }
+/* Services on phones: centred, all caps, text built into each photo card */
+@media (max-width:760px){
+  #services{text-align:center}
+  #services h2{text-transform:uppercase;font-weight:800;margin-inline:auto}
+  #services h2+p{margin-inline:auto;text-wrap:balance}
+  .svc{gap:10px}
+  .svc li{display:flex}
+  .svc a{position:relative;width:100%;gap:0;background:#001323;color:#fff;overflow:hidden}
+  .svc img{-webkit-mask-image:linear-gradient(#000 74%,transparent 99%);mask-image:linear-gradient(#000 74%,transparent 99%)}
+  .svc a>span{position:relative;z-index:1;margin-top:-14px;padding:0 8px 20px}
+  .svc li:last-child img{-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+  .svc li:last-child a>span{margin-top:-4px}
+  .svc .n{color:#fff;font-weight:800;font-size:clamp(17px,5.1vw,21px);line-height:1.2;text-transform:uppercase}
+  .svc .d{color:#fff;opacity:.82;margin-top:5px;text-wrap:balance}
+  .svc .from{color:#fff;margin-top:7px}
+}
+/* Phones: section headings in capitals, matching the top of the page */
+@media (max-width:760px){
+  main .h,main .faq .h{text-transform:uppercase;font-weight:800}
+}
+/* Footer: solid link block, coupon over the water-spray photo, oversized logo */
+footer.base{display:block;position:relative;isolation:isolate;overflow:hidden;padding:12px 12px 0;background:var(--night)}
+.base>div:first-child,.base>div:nth-child(2){grid-column:auto}
+.slab{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 16px;padding:44px clamp(20px,4vw,56px);background:var(--royal);color:#fff}
+.slab h3{font:800 14px/1.3 var(--brand);letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px;color:#d3e2fa}
+.slab ul{list-style:none;margin:0;padding:0}
+.base .slab a{display:flex;align-items:center;min-height:44px;width:auto;font:800 17px/1.2 var(--brand);text-transform:uppercase;color:#fff}
+.slab :focus-visible{outline-color:#fff}
+.offer{position:relative;margin:0 -12px;padding:clamp(320px,34vw,520px) var(--pad) 48px;background:linear-gradient(90deg,rgb(0 19 35/.88),transparent 70%),linear-gradient(rgb(0 19 35/.5),transparent 25%,#001323),url(assets/page/mist-wide.jpg) 50% 20%/cover no-repeat}
+.offer h2{font:800 clamp(46px,13.2vw,150px)/1 var(--brand);letter-spacing:-.025em;text-transform:uppercase;margin:0;text-wrap:balance}
+.base .offer p{font-weight:500;font-size:18px;line-height:1.45;margin:16px 0 24px;max-width:34ch}
+.base .offer .btn{display:inline-flex;width:auto;min-height:60px;text-transform:uppercase;font-weight:800;color:var(--ink)}
+.sign{position:relative;isolation:isolate;padding:64px calc(var(--pad) - 12px) 0}
+.sign::before{content:"";position:absolute;inset:-12px -12px -140px;z-index:-1;background:linear-gradient(#001323,rgb(0 19 35/.3) 30%,rgb(0 19 35/.3)),url(assets/page/footer-blue.jpg) 0 26%/cover no-repeat}
+.base .tag{font-weight:800;font-size:20px;line-height:1.3;text-transform:uppercase;margin:0}
+.base .small{font-weight:400;font-size:15px;line-height:1.5;margin:8px 0 32px;opacity:.8}
+.base .sign svg{display:block;width:calc(100% + 2*(var(--pad) - 12px));height:auto;margin:0 calc(12px - var(--pad));fill:#fff}
+/* Instagram strip: the middle photo is large, its neighbours smaller */
+.insta{margin:56px calc(-1*var(--pad)) 0}
+.insta p{text-align:center;font-weight:800;font-size:17px;text-transform:uppercase;margin:0 0 22px}
+.insta p a{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;padding-block:12px}
+.reel5{--w:min(56vw,300px);display:flex;gap:0;list-style:none;margin:0;padding:0 calc(50% - var(--w)/2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.reel5::-webkit-scrollbar{display:none}
+.reel5 li{flex:none;width:var(--w);scroll-snap-align:center}
+.reel5 button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;transform:scale(var(--s,.86));will-change:transform}
+.reel5 img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+@media (max-width:760px){
+  .offer{padding-top:72vw;background:linear-gradient(#001323,rgb(0 19 35/.25) 60px,rgb(0 19 35/.1) 45vw,#001323 91vw),url(assets/page/mist.jpg) 0 0/100% auto no-repeat,#001323}
+  .slab{grid-template-columns:1fr 1fr;padding:36px 20px 28px}
+  .base .slab a{font-size:16px}
+  footer.base{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media (max-width:360px){.slab{padding-inline:16px}.base .slab a{font-size:15px}}
+@media (min-width:761px){footer.base{padding-bottom:28px}}
+/* Prices: one line under each heading, none between rows */
+.prices dl>div,.prices dl>div:first-child,.prices dl>div:last-child{border:0}
+.prices dl{border-width:1px 0 0;border-style:solid;border-color:#fff;padding-top:10px}
+.prices h3{border:0}
+/* Reviews: bold cards that keep moving left; hold, hover or tap to pause */
+.run{display:flex;overflow:hidden;margin:32px calc(-1*var(--pad)) 36px}
+.run ul{display:flex;flex:none;gap:12px;margin:0;padding:0 12px 0 0;list-style:none;animation:run 48s linear infinite}
+.run:hover ul,.run:active ul,.run:focus-visible ul,.run.held ul{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-100%)}}
+.run li{display:flex;flex-direction:column;width:min(80vw,400px);padding:26px 24px 24px;background:rgb(1 55 141/.5);color:#fff}
+.run .stars{margin:0 0 14px;font-size:17px;line-height:1;letter-spacing:.12em}
+.say .run blockquote{font:700 clamp(18px,4.9vw,21px)/1.36 var(--brand);letter-spacing:-.008em;margin:0 0 28px;padding:0;border:0}
+.run .by{display:block;margin:auto 0 0;padding:0;border:0;font-weight:600;font-size:15px;text-transform:none}
+@media (hover:none){.run:not(.held):hover ul{animation-play-state:running}}
+@media (prefers-reduced-motion:reduce){.run{overflow-x:auto}.run ul{animation:none}.run ul+ul{display:none}}
+/* Team: swipeable portraits, name and role under one line */
+.crew{display:flex;gap:16px;list-style:none;margin:32px calc(-1*var(--pad)) 0;padding:0 var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+.crew::-webkit-scrollbar{display:none}
+.crew li{flex:none;width:min(66vw,420px);scroll-snap-align:start}
+.crew .pic{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--night)}
+.crew .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.crew .tag{position:absolute;z-index:1;left:14px;top:14px;padding:6px 11px;background:#fff;color:var(--ink);font-weight:700;font-size:13px;line-height:1.2;text-transform:uppercase;letter-spacing:.06em}
+.crew .wait{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--deep);color:#fff}
+.crew .wait svg{width:58%;fill:currentColor}.crew .wait small{font-size:15px}
+.crew h3{margin:16px 0 0;padding-top:14px;border-top:1.5px solid var(--ink);font:800 clamp(25px,6.6vw,34px)/1.1 var(--brand);letter-spacing:-.015em;text-transform:uppercase}
+.crew p{margin:5px 0 0;font-size:16px;line-height:1.4}
+/* Our shops: framed photo, then shop, address and links */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px clamp(24px,3vw,48px);margin-top:32px}
+.two article{min-width:0}
+.two .pic{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.two .soon{margin:0;max-width:none;display:flex;align-items:flex-end;background:var(--night) url(assets/brand/rings.png) 100% 0/78% auto no-repeat;color:#fff}
+.two .soon p{margin:0;padding:24px;font:800 clamp(42px,11.5vw,76px)/1.04 var(--brand);letter-spacing:-.02em;text-transform:uppercase}
+.two .over{margin:22px 0 0;font-weight:800;font-size:16px;line-height:1.3;text-transform:uppercase}
+.two h3{margin:6px 0 0;font:500 clamp(25px,6.6vw,36px)/1.2 var(--brand);letter-spacing:-.015em}
+.two .text{margin:8px 0 0}
+.two .go{display:flex;flex-wrap:wrap;gap:6px 24px;margin:16px 0 0}.two .go a{font-weight:700;padding-block:8px}
+.two .hours{margin:24px 0 0}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+@media (max-width:350px){.two .hours>div{font-size:15px;gap:10px}.two .hours .now{padding-inline:10px}}
+/* Footer headings: light blue, heavier and underlined, so they read apart from the links */
+.base .slab h3{margin:0 0 10px;padding:0 0 12px;border-bottom:2px solid #8fc1ff;color:#8fc1ff;font:800 19px/1.2 var(--brand);letter-spacing:0;text-transform:uppercase}
+.base .slab li a{font-weight:500;text-transform:none;font-size:17px}
 </style>
 </head>
 <body>
@@ -387,7 +483,7 @@ html:has(.sheet[open]){overflow:hidden}
 </header>
 <dialog class="sheet" id="sheet" aria-label="Menu">
   <div class="bar"><a class="logo" href="#top" aria-label="Dart Barbershop, back to top"><svg viewBox="311 474 458 132" aria-hidden="true"><use href="#dartmark"/></svg></a><button class="shut" type="button" autofocus aria-label="Close menu"><i></i><i></i></button></div>
-  <nav aria-label="Menu"><a href="#services">Services</a><a href="#prices">Prices</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#visit">Our shop</a><a href="#questions">Questions</a></nav>
+  <nav aria-label="Menu"><a href="#services">Services</a><a href="#prices">Prices</a><a href="#about">About</a><a href="#team">Barbers</a><a href="#reviews">Reviews</a><a href="#visit">Our shop</a><a href="#questions">Questions</a></nav>
   <div class="foot"><p>Unit 102, 620 Nine Mile Dr, Bedford</p><p><a href="tel:+19022298546">902-229-8546</a><a href="https://www.instagram.com/dartbarbershop">Instagram</a></p><a class="btn" href="https://book.dartbarbershop.ca/">Book an appointment</a></div>
 </dialog>
 <main id="top">
@@ -449,6 +545,17 @@ html:has(.sheet[open]){overflow:hidden}
   </div>
 </section>
 
+<!-- TEAM: names, roles and two photos are PLACEHOLDERS. Fill them in before publishing.
+     To add a photo, replace the whole <div class="pic wait"> with a <div class="pic"> like the first card. -->
+<section class="sec cream team" id="team">
+  <h2 class="h">Meet the<br>barbers</h2>
+  <ul class="crew" tabindex="0" aria-label="Our barbers">
+    <li><div class="pic"><span class="tag">Bedford</span><img src="assets/team/barber-1.jpg" width="700" height="875" loading="lazy" alt="Dart barber combing and cutting a client's hair"></div><h3>Name here</h3><p>Role here</p></li>
+    <li><div class="pic wait"><span class="tag">Bedford</span><svg viewBox="311 474 458 132" aria-hidden="true"><use href="#dartmark"/></svg><small>Photo to come</small></div><h3>Name here</h3><p>Role here</p></li>
+    <li><div class="pic wait"><span class="tag">Bedford</span><svg viewBox="311 474 458 132" aria-hidden="true"><use href="#dartmark"/></svg><small>Photo to come</small></div><h3>Name here</h3><p>Role here</p></li>
+  </ul>
+</section>
+
 <section class="shots">
   <div class="sec"><h2 class="h">Fresh from<br>the chair</h2><a class="under" href="https://www.instagram.com/dartbarbershop">Follow @dartbarbershop</a></div>
   <div class="grid">
@@ -476,28 +583,37 @@ html:has(.sheet[open]){overflow:hidden}
 <section class="sec say" id="reviews">
   <h2 class="h">What<br>clients say</h2>
   <p class="rate">5.0 on Google · 32 reviews</p>
-  <blockquote cite="https://www.google.com/maps?cid=3955782293712256323">“Clean, sharp, and perfectly done.”</blockquote>
-  <p class="who">John Lewis</p>
+  <!-- Google reviews, word for word -->
+  <div class="run" tabindex="0" role="group" aria-label="Client reviews from Google. Tap to pause."><ul><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Got a low taper fade and absolutely loved the result! Clean, sharp, and perfectly done. Highly recommend!</blockquote><p class="by">John Lewis</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great service and attention to detail! Got my beard done and absolutely loved the results. Highly recommend this place!</blockquote><p class="by">Amrit Aulakh</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great experience and cut! Highly recommend.</blockquote><p class="by">Peter Boudreau</p></li><li><p class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</p><blockquote>Friendly staff. Good ethics and knows his stuff. Will definitely come back and recommend this place.</blockquote><p class="by">dj ango</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Best cut by Arsh. Very friendly environment. Must recommended</blockquote><p class="by">Sandeep Chouhan</p></li></ul><ul aria-hidden="true"><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Got a low taper fade and absolutely loved the result! Clean, sharp, and perfectly done. Highly recommend!</blockquote><p class="by">John Lewis</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great service and attention to detail! Got my beard done and absolutely loved the results. Highly recommend this place!</blockquote><p class="by">Amrit Aulakh</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great experience and cut! Highly recommend.</blockquote><p class="by">Peter Boudreau</p></li><li><p class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</p><blockquote>Friendly staff. Good ethics and knows his stuff. Will definitely come back and recommend this place.</blockquote><p class="by">dj ango</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Best cut by Arsh. Very friendly environment. Must recommended</blockquote><p class="by">Sandeep Chouhan</p></li></ul></div>
   <div class="acts"><a class="btn" href="https://www.google.com/maps?cid=3955782293712256323">Read our Google reviews</a><a class="under" href="https://g.page/r/CUO9f5kJw-U2EAI/review">Leave a review</a></div>
+  <!-- Placeholder photos: swap for client posts from @dartbarbershop -->
+  <div class="insta"><p>More on <a href="https://www.instagram.com/dartbarbershop">@dartbarbershop</a></p><ul class="reel5" aria-label="Photos from Dart"><li><button type="button" aria-label="Show photo 1 of 5"><img src="assets/insta/1.jpg" width="675" height="1200" loading="lazy" alt="Client smoothing back a finished cut"></button></li><li><button type="button" aria-label="Show photo 2 of 5"><img src="assets/insta/2.jpg" width="675" height="1200" loading="lazy" alt="Client running his hands through a finished cut"></button></li><li><button type="button" aria-label="Show photo 3 of 5"><img src="assets/insta/3.jpg" width="675" height="1200" loading="lazy" alt="Client with a finished cut and beard"></button></li><li><button type="button" aria-label="Show photo 4 of 5"><img src="assets/insta/4.jpg" width="675" height="1200" loading="lazy" alt="Client in the chair during a clipper cut"></button></li><li><button type="button" aria-label="Show photo 5 of 5"><img src="assets/insta/5.jpg" width="675" height="1200" loading="lazy" alt="Client with a swept-back cut"></button></li></ul></div>
 </section>
 
-<section class="visit cream" id="visit">
-  <div>
-    <h2 class="h">Our shops</h2>
-    <h3>Bedford</h3>
-    <p class="text"><a class="under" href="https://www.google.com/maps?cid=3955782293712256323">620 Nine Mile Dr, Unit 102</a><br>Free parking in the plaza</p>
+<section class="sec cream places" id="visit">
+  <h2 class="h">Our shops</h2>
+  <div class="two">
+    <article>
+      <img class="pic" src="assets/page/visit.jpg" width="1500" height="1874" loading="lazy" alt="Client smoothing back a fresh cut beside a lit mirror">
+      <p class="over">Dart Barbershop, Bedford</p>
+      <h3>620 Nine Mile Dr, Unit 102</h3>
+      <p class="text">Free parking in the plaza</p>
+      <div class="go"><a class="under" href="https://book.dartbarbershop.ca/">Book now</a><a class="under" href="https://www.google.com/maps?cid=3955782293712256323">Get directions</a><a class="under" href="tel:+19022298546">902-229-8546</a></div>
     <dl class="hours">
       <div data-d="1"><dt>Monday</dt><dd>11 AM to 7 PM</dd></div>
       <div data-d="2"><dt>Tuesday</dt><dd>Closed</dd></div>
       <div data-d="3456"><dt>Wednesday to Saturday</dt><dd>11 AM to 7 PM</dd></div>
       <div data-d="0"><dt>Sunday</dt><dd>12 PM to 5 PM</dd></div>
     </dl>
-    <div class="acts"><a class="btn" href="https://book.dartbarbershop.ca/">Book an appointment</a><a class="under" href="tel:+19022298546">902-229-8546</a></div>
-    <h3 class="second">Downtown Halifax</h3>
-    <p class="text"><b>Coming soon</b><br>Our second shop is on the way. We’ll share the address and opening date as soon as they’re set.</p>
-    <a class="under" href="https://www.dartbarbershop.ca/downtownhalifax">See what we know</a>
+    </article>
+    <article>
+      <div class="pic soon"><p>Coming<br>soon</p></div>
+      <p class="over">Dart Barbershop, Downtown Halifax</p>
+      <h3>Our second shop is on the way</h3>
+      <p class="text">We’ll share the address and opening date as soon as they’re set.</p>
+      <div class="go"><a class="under" href="https://www.dartbarbershop.ca/downtownhalifax">See what we know</a></div>
+    </article>
   </div>
-  <figure><img src="assets/page/visit.jpg" loading="lazy" alt="Client smoothing back a fresh cut beside a lit mirror"></figure>
 </section>
 
 <div class="tools" aria-hidden="true"><img src="assets/brand/scissors.svg" alt=""><i></i><img src="assets/brand/brush.svg" alt=""><i></i><img src="assets/brand/razor.svg" alt=""><i></i><img src="assets/brand/pole.svg" alt=""><i></i><img src="assets/brand/comb.svg" alt=""></div>
@@ -510,19 +626,31 @@ html:has(.sheet[open]){overflow:hidden}
   <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/v4/hold-tall.jpg"><img src="assets/v4/hold.jpg" loading="lazy" alt=""></picture>
   <div class="foot">
     <h2><span class="pre">Are you ready for a sharp</span> <span class="h">New look?</span></h2>
-    <div class="deal"><p><b>50% off your first cut</b>Subscribe to our offers and we’ll email your coupon.</p>
-    <div class="acts"><a class="btn book" href="https://book.dartbarbershop.ca/">Book an appointment</a><a class="btn line" href="https://www.dartbarbershop.ca/about#Subscribe">Get my coupon</a></div></div>
+    <a class="btn book" href="https://book.dartbarbershop.ca/">Book an appointment</a>
   </div>
 </section>
 </main>
 
-<footer>
-  <div><img src="assets/brand/logo-full.png" width="920" height="420" loading="lazy" alt="Dart Barber Shop"><p>Get the style you aim for</p></div>
-  <div><a href="tel:+19022298546">902-229-8546</a><a href="mailto:hello@dartbarbershop.ca">hello@dartbarbershop.ca</a><a href="https://www.instagram.com/dartbarbershop">Instagram</a></div>
-  <div><a href="https://www.dartbarbershop.ca/downtownhalifax">Downtown Halifax</a><a href="https://www.dartbarbershop.ca/styles">Gallery</a><a href="https://www.dartbarbershop.ca/about">About</a></div>
-  <div><a href="https://www.dartbarbershop.ca/careers">Careers</a><a href="https://www.dartbarbershop.ca/faq">FAQ</a><a href="https://www.dartbarbershop.ca/privacy-policy">Privacy policy</a></div>
-</footer>
-<div class="callbar"><a class="btn call" href="tel:+19022298546">Call</a><a class="btn" href="https://book.dartbarbershop.ca/">Book an appointment</a></div>
+<footer class="base">
+  <nav class="slab" aria-label="Footer">
+    <div><h3>Services</h3><ul><li><a href="https://www.dartbarbershop.ca/mens-haircuts">Haircuts</a></li><li><a href="https://www.dartbarbershop.ca/kids-haircuts">Kids &amp; youth</a></li><li><a href="https://www.dartbarbershop.ca/beard-trim">Beard</a></li><li><a href="https://www.dartbarbershop.ca/hair-colour">Colour</a></li><li><a href="https://www.dartbarbershop.ca/head-spa">Head spa</a></li><li><a href="#prices">Prices</a></li></ul></div>
+    <div><h3>Dart</h3><ul><li><a href="https://www.dartbarbershop.ca/about">About</a></li><li><a href="https://www.dartbarbershop.ca/styles">Gallery</a></li><li><a href="https://www.dartbarbershop.ca/careers">Careers</a></li><li><a href="https://www.dartbarbershop.ca/faq">FAQ</a></li><li><a href="https://www.dartbarbershop.ca/privacy-policy">Privacy policy</a></li></ul></div>
+    <div><h3>Our shops</h3><ul><li><a href="#visit">Bedford</a></li><li><a href="https://www.dartbarbershop.ca/downtownhalifax">Downtown Halifax</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a href="tel:+19022298546">902-229-8546</a></li><li><a href="mailto:hello@dartbarbershop.ca">Email us</a></li><li><a href="https://www.instagram.com/dartbarbershop">Instagram</a></li></ul></div>
+  </nav>
+  <!-- Coupon parked for now: remove this comment to bring it back
+  <div class="offer">
+    <h2>50% off your first cut</h2>
+    <p>Subscribe to our offers and we’ll email your coupon.</p>
+    <a class="btn" href="https://www.dartbarbershop.ca/about#Subscribe">Get my coupon</a>
+  </div>
+  -->
+  <div class="sign">
+    <p class="tag">The art of hitting the mark</p>
+    <p class="small">© Dart Barbershop. 620 Nine Mile Dr, Unit 102, Bedford, NS</p>
+    <svg viewBox="311 474 458 132" role="img" aria-label="Dart"><use href="#dartmark"/></svg>
+  </div>
+</footer><div class="callbar"><a class="btn call" href="tel:+19022298546">Call</a><a class="btn" href="https://book.dartbarbershop.ca/">Book an appointment</a></div>
 
 <script>
 (() => {
@@ -559,8 +687,6 @@ html:has(.sheet[open]){overflow:hidden}
   // The cross and every link close it; Escape works too
   sheet.addEventListener('click', e => {
     if (!e.target.closest('a,.shut')) return;
-    // Land on the section straight away, so the menu fades to reveal it
-    const html = document.documentElement; html.style.scrollBehavior = 'auto'; setTimeout(() => { html.style.scrollBehavior = ''; }, 100);
     sheet.close();
   });
   matchMedia('(max-width:760px),(max-aspect-ratio:1/1)').addEventListener('change', () => sheet.open && sheet.close());
@@ -683,6 +809,83 @@ html:has(.sheet[open]){overflow:hidden}
   // Today's hours, in shop time
   const day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US', {weekday: 'short', timeZone: 'America/Halifax'}).format());
   document.querySelectorAll('.hours [data-d]').forEach(r => r.classList.toggle('now', r.dataset.d.includes(day)));
+})();
+
+/* Instagram strip: size each photo by how close it is to the middle */
+(() => {
+  const strip = document.querySelector('.reel5'); if (!strip) return;
+  const cards = [...strip.children]; let queued = false;
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const spot = c => c.offsetLeft - strip.offsetLeft + c.offsetWidth / 2 - strip.clientWidth / 2;
+  const size = () => { queued = false; for (const c of cards) {
+    const away = Math.min(1, Math.abs(spot(c) - strip.scrollLeft) / c.offsetWidth);
+    c.firstElementChild.style.setProperty('--s', (1 - away * .14).toFixed(3)); } };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(size); } };
+  let now = cards[2];
+  const rest = () => { strip.scrollLeft = spot(now); size(); };
+  strip.addEventListener('scroll', ask, {passive: true});
+  strip.addEventListener('scrollend', () => { now = cards.reduce((a, b) => Math.abs(spot(b) - strip.scrollLeft) < Math.abs(spot(a) - strip.scrollLeft) ? b : a); });
+  cards.forEach(c => c.firstElementChild.addEventListener('click', () => strip.scrollTo({left: spot(c), behavior: calm.matches ? 'auto' : 'smooth'})));
+  new ResizeObserver(rest).observe(strip); rest();
+})();
+
+/* Reviews: tap, Enter or Space holds the cards still, again sets them moving */
+(() => {
+  const run = document.querySelector('.run'); if (!run) return;
+  run.addEventListener('click', () => run.classList.toggle('held'));
+  run.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run.classList.toggle('held'); } });
+})();
+
+/* Smooth scrolling: links glide to their section, and the mouse wheel eases to a stop.
+   Fingers keep the phone's own scrolling. Off for people who prefer less motion. */
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion:reduce)'), mouse = matchMedia('(hover:hover) and (pointer:fine)');
+  const html = document.documentElement, max = () => html.scrollHeight - innerHeight;
+  const clamp = y => Math.max(0, Math.min(max(), y)), put = y => scrollTo({top: y, behavior: 'instant'});
+  let frame = 0, pos = 0, goal = 0, mode = '';
+  const stop = () => { cancelAnimationFrame(frame); frame = 0; mode = ''; };
+
+  function glide(el) {
+    stop(); mode = 'link';
+    const gap = parseFloat(getComputedStyle(html).scrollPaddingTop) || 0, from = scrollY;
+    const end = () => el.id === 'top' ? 0 : clamp(el.getBoundingClientRect().top + scrollY - gap);
+    const time = Math.min(1800, 700 + Math.abs(end() - from) * .16); let t0;
+    const step = t => {
+      t0 ??= t; const p = Math.min(1, (t - t0) / time), e = p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
+      put(from + (end() - from) * e);
+      if (p < 1) frame = requestAnimationFrame(step); else stop();
+    };
+    frame = requestAnimationFrame(step);
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || calm.matches || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const el = document.getElementById(a.hash.slice(1)); if (!el) return;
+    e.preventDefault();
+    if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+    // Keyboard and screen reader users carry on from the section they chose
+    if (!el.hasAttribute('tabindex')) { el.tabIndex = -1; el.style.outline = 'none'; }
+    el.focus({preventScroll: true});
+    glide(el);
+  });
+
+  let last = 0;
+  const ease = t => {
+    const dt = Math.min(50, t - last || 16); last = t;
+    pos += (goal - pos) * (1 - Math.exp(-dt / 95));
+    if (Math.abs(goal - pos) < .5) { put(goal); return stop(); }
+    put(pos); frame = requestAnimationFrame(ease);
+  };
+  addEventListener('wheel', e => {
+    if (mode === 'link') stop();
+    if (!mouse.matches || calm.matches || e.defaultPrevented || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || document.querySelector('dialog[open]')) return;
+    e.preventDefault();
+    if (mode !== 'wheel') { stop(); mode = 'wheel'; pos = goal = scrollY; last = performance.now(); }
+    goal = clamp(goal + e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight * .9 : 1));
+    if (!frame) frame = requestAnimationFrame(ease);
+  }, {passive: false});
+  // Touch, keys and the scrollbar always take over at once
+  ['touchstart', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, stop, {passive: true}));
 })();
 </script>
 </body>
