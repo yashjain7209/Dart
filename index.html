@@ -484,7 +484,7 @@ footer.base{display:block;position:relative;isolation:isolate;overflow:hidden;pa
 .rate b{font-weight:800;font-size:30px;line-height:1;letter-spacing:-.01em}
 .five{display:inline-flex;gap:3px}.five svg{width:24px;height:24px;fill:#fff}
 @media (max-width:360px){.rate{gap:6px 9px;font-size:16px}.five svg{width:20px;height:20px}}
-.run.live{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.run.live.pull{cursor:grabbing}.run.live ul{animation:none;will-change:transform}
+.live{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.live.pull{cursor:grabbing}.live ul{animation:none;will-change:transform}
 /* Our shops: one shop at a time, with the edge of the next one showing */
 .two{display:flex;gap:12px;list-style:none;margin:32px calc(-1*var(--pad)) 0;padding:0 var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
 .two::-webkit-scrollbar{display:none}
@@ -516,9 +516,20 @@ footer.base{display:block;position:relative;isolation:isolate;overflow:hidden;pa
 #why{position:relative;z-index:3}
 .flood{position:fixed;z-index:-1;inset:0 0 -120px;background:var(--royal);opacity:0;pointer-events:none;transition:opacity .4s ease-out,background-color .4s}
 .lamp .flood{opacity:1;background:var(--night);pointer-events:auto;transition:opacity .35s ease-out,background-color .75s ease-in-out}.gone .flood{visibility:hidden}
-.flips .sec,.flips .grid{translate:0 var(--rise,0);opacity:0;transform:translateY(48px);transition:opacity .15s,transform 0s .15s}
-.flips.lamp .sec,.flips.lamp .grid{opacity:1;transform:none;transition:opacity .35s .3s,transform .7s .3s cubic-bezier(.16,1,.3,1)}
-.flips.lamp .grid{transition-delay:.36s}
+.flips .sec,.flips .flow{translate:0 var(--rise,0);opacity:0;transform:translateY(48px);transition:opacity .15s,transform 0s .15s}
+.flips.lamp .sec,.flips.lamp .flow{opacity:1;transform:none;transition:opacity .35s .3s,transform .7s .3s cubic-bezier(.16,1,.3,1)}
+.flips.lamp .flow{transition-delay:.36s}
+/* Gallery: photos drift past on their own; drag to move them */
+.shots{padding-bottom:clamp(64px,8vw,120px);background:var(--night)}
+.shots .sec{flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.shots .sec .h{margin-left:0}
+.flow{display:flex;overflow-x:auto;scrollbar-width:none}.flow::-webkit-scrollbar{display:none}
+.flow.live{overflow:hidden}
+.flow ul{display:flex;flex:none;gap:12px;list-style:none;margin:0;padding:0 12px 0 0}
+.flow .shot{flex:none;width:min(72vw,430px)}
+.flow img{width:100%;height:auto;aspect-ratio:5/7;object-fit:cover}
+.flow:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media (min-width:761px){.flow ul{gap:20px;padding-right:20px}.flow .shot{width:min(27vw,430px)}}
 </style>
 </head>
 <body>
@@ -586,12 +597,15 @@ footer.base{display:block;position:relative;isolation:isolate;overflow:hidden;pa
 
 <section class="shots" id="gallery">
   <div class="sec"><h2 class="h">Fresh from<br>the chair</h2><a class="under" href="https://www.instagram.com/dartbarbershop">Follow @dartbarbershop</a></div>
-  <div class="grid">
-    <span class="shot"><img src="assets/page/g1.jpg" width="1000" height="1500" loading="lazy" alt="Swept-back cut with a short, tidy beard"></span>
-    <span class="shot"><img src="assets/page/g3.jpg" width="1000" height="1500" loading="lazy" alt="Textured cut with natural curl"></span>
-    <span class="shot"><img src="assets/page/g2.jpg" width="1000" height="1500" loading="lazy" alt="Client running a hand through longer layers"></span>
-    <span class="shot"><img src="assets/page/svc-colour.jpg" width="1100" height="1374" loading="lazy" alt="Side profile of a finished, swept-back cut"></span>
-  </div>
+  <div class="flow" data-time="60" tabindex="0" role="group" aria-label="Photos from the chair. Drag to move, tap to pause."><ul>
+    <li class="shot"><img src="assets/gallery/wash.jpg" width="900" height="1260" loading="lazy" draggable="false" alt="Barber rinsing a client's hair at the basin"></li>
+    <li class="shot"><img src="assets/gallery/clippers.jpg" width="900" height="1260" loading="lazy" draggable="false" alt="Clippers lining up the side of a client's beard"></li>
+    <li class="shot"><img src="assets/page/g1.jpg" width="1000" height="1500" loading="lazy" draggable="false" alt="Swept-back cut with a short, tidy beard"></li>
+    <li class="shot"><img src="assets/gallery/spray.jpg" width="900" height="1260" loading="lazy" draggable="false" alt="Water spray misting a client's hair before the cut"></li>
+    <li class="shot"><img src="assets/gallery/trim.jpg" width="900" height="1260" loading="lazy" draggable="false" alt="Barber trimming neatly behind a client's ear"></li>
+    <li class="shot"><img src="assets/page/g3.jpg" width="1000" height="1500" loading="lazy" draggable="false" alt="Textured cut with natural curl"></li>
+    <li class="shot"><img src="assets/gallery/finish.jpg" width="900" height="1260" loading="lazy" draggable="false" alt="Client running both hands through a finished cut"></li>
+  </ul></div>
 </section>
 
 <section class="sec cream" id="why">
@@ -844,16 +858,18 @@ footer.base{display:block;position:relative;isolation:isolate;overflow:hidden;pa
   new ResizeObserver(rest).observe(strip); rest();
 })();
 
-/* Reviews: drift left on their own; drag or swipe to move them, tap to hold them still */
-(() => {
-  const run = document.querySelector('.run'); if (!run) return;
+/* Gallery and reviews: drift left on their own; drag or swipe to move them, tap to hold them still */
+document.querySelectorAll('.flow,.run').forEach(run => {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; // plain sideways scrolling instead
   const first = run.querySelector('ul'), mouse = matchMedia('(hover:hover) and (pointer:fine)');
   run.classList.add('live');
   let wide = 0, x = 0, push = 0, drag = null, over = false, seen = true, last = 0, moved = false;
+  const lap = (run.dataset.time || 48) * 1000;
   const fit = () => {
     wide = first.offsetWidth;
-    while (run.children.length < Math.ceil(run.clientWidth / wide) + 1) run.append(run.lastElementChild.cloneNode(true));
+    while (run.children.length < Math.ceil(run.clientWidth / wide) + 1) {
+      const copy = run.lastElementChild.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); run.append(copy);
+    }
   };
   const draw = () => { x = ((x % wide) - wide) % wide; for (const u of run.children) u.style.transform = `translate3d(${x}px,0,0)`; };
   const tick = t => {
@@ -862,7 +878,7 @@ footer.base{display:block;position:relative;isolation:isolate;overflow:hidden;pa
       // After a flick the cards coast, then settle back into their slow drift
       push *= Math.exp(-dt / 380); if (Math.abs(push) < .01) push = 0;
       const rest = run.classList.contains('held') || (over && mouse.matches) || run.matches(':focus-visible');
-      x += (push - (rest ? 0 : wide / 48000)) * dt; draw();
+      x += (push - (rest ? 0 : wide / lap)) * dt; draw();
     }
     requestAnimationFrame(tick);
   };
@@ -892,8 +908,11 @@ footer.base{display:block;position:relative;isolation:isolate;overflow:hidden;pa
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); push = e.key === 'ArrowRight' ? -.9 : .9; }
   });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(run);
+  // Fetch every photo just before the strip arrives, so none pops in while it moves
+  const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); run.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); } }, {rootMargin: '900px 0px'});
+  near.observe(run);
   new ResizeObserver(fit).observe(run); fit(); requestAnimationFrame(tick);
-})();
+});
 
 /* Smooth scrolling: links glide to their section, and the mouse wheel eases to a stop.
    Fingers keep the phone's own scrolling. Off for people who prefer less motion. */
