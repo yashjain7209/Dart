@@ -523,7 +523,7 @@ footer.base{border-top:0}
 #why .vals b{line-height:40px;margin-bottom:6px}#why .vals div{text-wrap:balance}
 @media (min-width:761px){#why .vals li{gap:0 28px}#why .vals svg{width:52px;height:52px;stroke-width:1.25}#why .vals b{line-height:52px}}
 /* Reviews: bright blue cards, each reviewer's initial in a circle */
-.run li{background:var(--bright)}
+.run li{background:var(--deep)}
 .run .by{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:12px;font-weight:700;font-size:16px}
 .run .by i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--deep);font:800 19px/1 var(--brand)}
 #why .vals{display:grid;gap:36px;margin-top:36px}
@@ -598,17 +598,17 @@ html .h,html main .faq .h,html .tell h2{font-size:clamp(27px,8.2vw,44px)}
 .steps i{position:absolute;left:4px;right:4px;top:50%;margin-top:-2px;background:#fff;transform:scaleX(0);transform-origin:0 50%}
 .steps .on i{animation:fill 5.5s linear forwards}.still .steps .on i{animation-play-state:paused}
 @keyframes fill{to{transform:scaleX(1)}}
-.hold{position:absolute;z-index:2;right:var(--pad);bottom:22px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgb(255 255 255/.18);cursor:pointer}
-.hold svg{display:block;width:24px;height:24px;margin:10px;fill:#fff}.hold .go,.stopped .hold .ii{display:none}.stopped .hold .go{display:block}
+.next{position:absolute;z-index:2;right:var(--pad);bottom:22px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgb(255 255 255/.18);cursor:pointer}
+.next svg{display:block;width:24px;height:24px;margin:10px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media (hover:hover){.next:hover{background:rgb(255 255 255/.32)}}
 .reasons :focus-visible{outline-color:#fff}
 @media (min-width:761px){
   .reasons{height:clamp(520px,82svh,820px)}
   .slide img{object-position:50% 35%}
   .slide::after{background:linear-gradient(90deg,rgb(0 19 35/.86),rgb(0 19 35/.5) 38%,transparent 68%),linear-gradient(transparent 55%,#001323)}
   .say-why{bottom:112px}.cream .say-why h3{font-size:clamp(40px,3.9vw,60px)}.say-why p{font-size:20px;margin:10px 0 26px}
-  .steps,.hold{bottom:36px}
+  .steps,.next{bottom:36px}
 }
-@media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:none}.steps .on i{animation:none;transform:none}.hold{display:none}}
+@media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:none}.steps .on i{animation:none;transform:none}}
 /* Phones: these two photos sit higher and melt into the navy, so the faces clear the text */
 @media (max-aspect-ratio:1/1){
   .slide:nth-child(2) img{height:84%;object-position:50% 70%}.slide:nth-child(3) img{height:76%}
@@ -633,6 +633,39 @@ html .h,html main .faq .h,html .tell h2{font-size:clamp(27px,8.2vw,44px)}
 }
 @media (max-aspect-ratio:1/1){.reel,.photo img{object-position:58% 0}}
 @media (prefers-reduced-motion:reduce){.reel{display:none}}
+/* Footer: the blue container sits in from the edges, in line with the rest of the page */
+footer.base{padding-top:var(--pad)}
+.base .slab{margin:0 calc(var(--pad) - 12px);padding-inline:clamp(20px,3.3vw,56px)}
+@media (max-width:760px){.base .slab{gap:36px 12px;padding-inline:18px}}
+@media (max-width:360px){.base .slab{padding-inline:14px}}
+/* Footer content, in the same order as Feathers: logo, social, shops, services, contact, explore, AI summary */
+.base .slab{display:grid;grid-template-columns:1fr;gap:44px;padding-block:44px}
+.base .slab h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:0;border:0;color:#a9cdff;font:600 16px/1.3 var(--brand);letter-spacing:.01em;text-transform:none}
+.base .slab h3 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.base .slab li a,.base .slab li span{font-weight:500;font-size:16px}
+.base .slab .mark{display:block;width:148px;height:auto;fill:#fff}
+.base .slab .line{margin:22px 0 0;font-size:17px;line-height:1.55}
+.base .slab .at{margin:26px 0 12px;font-size:16px;color:#c9dcf7}
+.base .slab .dot{width:48px;height:48px;justify-content:center;border-radius:50%;background:#fff;color:var(--royal)}
+.base .slab .dot svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.where li{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:6px 0 14px}.where li p{margin:0;min-width:0}
+.base .slab .where li p a{min-height:34px;font-weight:600;font-size:17px}.base .slab .where li span{display:block;font-size:15px;line-height:1.4;color:#c9dcf7}
+.base .slab .where .way{flex:none;min-height:44px;margin-bottom:-11px;gap:6px;font-size:15px;white-space:nowrap}
+.base .slab .way .out{width:16px;height:16px;stroke:#fff;stroke-width:2}
+.pair ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.talk li span{display:flex;align-items:center;min-height:44px}
+.ask div{display:flex;gap:10px}
+.base .slab .ask a{width:48px;height:48px;min-height:0;justify-content:center;border:1.5px solid rgb(255 255 255/.4)}.ask svg{width:22px;height:22px}
+@media (hover:hover){.base .slab li a:hover{text-decoration:underline;text-underline-offset:4px}.base .slab .ask a:hover{border-color:#fff}}
+.base .sign{padding-top:36px}.base .small{margin:20px 0 0}
+@media (max-width:360px){.base .slab .where .way{font-size:14px}.base .slab .where li span{font-size:14px}}
+@media (min-width:761px){
+  .base .slab{grid-template-columns:1.1fr 1.5fr 1fr 1fr;gap:52px clamp(28px,4vw,72px);padding-block:64px}
+  .who{grid-area:1/1}.where{grid-area:1/2}.slab .pair:nth-child(3){grid-area:1/3/3/4}.slab .pair:nth-child(5){grid-area:1/4/3/5}.ask{grid-area:2/1}.talk{grid-area:2/2}.pair ul{grid-template-columns:1fr}
+}
+@media (min-width:761px) and (max-width:1020px){.base .slab{grid-template-columns:1fr 1.3fr}.slab .pair:nth-child(3){grid-area:3/1}.slab .pair:nth-child(5){grid-area:3/2}}
+.base .slab .line span{display:block}
+@media (max-width:760px){.base .slab .where li span,.base .slab .where .way{font-size:14px}.where li{gap:8px}}
 </style>
 </head>
 <body>
@@ -651,8 +684,8 @@ html .h,html main .faq .h,html .tell h2{font-size:clamp(27px,8.2vw,44px)}
 <div class="open">
 <section class="stage">
   <div class="photo">
-    <picture><img src="assets/video/visit-slow.jpg" width="720" height="1280" alt="A Dart barber blow-drying a client’s finished cut" fetchpriority="high"></picture>
-    <div class="lit" aria-hidden="true"><picture><img src="assets/video/visit-slow.jpg" alt=""></picture></div>
+    <picture><img src="assets/video/visit-calm.jpg" width="720" height="1280" alt="A Dart barber blow-drying a client’s finished cut" fetchpriority="high"></picture>
+    <div class="lit" aria-hidden="true"><picture><img src="assets/video/visit-calm.jpg" alt=""></picture></div>
     <video class="reel" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
   </div>
   <div class="copy">
@@ -730,7 +763,7 @@ html .h,html main .faq .h,html .tell h2{font-size:clamp(27px,8.2vw,44px)}
       <div class="say-why"><h3>Trust</h3><p>You see the price before you sit down.</p><a class="btn" href="https://www.dartbarbershop.ca/pricing">See prices</a></div>
     </div>
     <div class="steps"><button type="button" aria-label="Show Precision"><i></i></button><button type="button" aria-label="Show Hospitality"><i></i></button><button type="button" aria-label="Show Premium care"><i></i></button><button type="button" aria-label="Show Trust"><i></i></button></div>
-    <button class="hold" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ii" d="M8.500 6.500h2.500v11H8.500zM13 6.500h2.500v11H13z"/><path class="go" d="M9 6l9 6-9 6z"/></svg></button>
+    <button class="next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
 </section>
 
@@ -771,10 +804,20 @@ html .h,html main .faq .h,html .tell h2{font-size:clamp(27px,8.2vw,44px)}
 
 <footer class="base">
   <nav class="slab" aria-label="Footer">
-    <div><h3>Services</h3><ul><li><a href="https://www.dartbarbershop.ca/mens-haircuts">Haircuts</a></li><li><a href="https://www.dartbarbershop.ca/kids-haircuts">Kids &amp; youth</a></li><li><a href="https://www.dartbarbershop.ca/beard-trim">Beard</a></li><li><a href="https://www.dartbarbershop.ca/hair-colour">Colour</a></li><li><a href="https://www.dartbarbershop.ca/head-spa">Head spa</a></li><li><a href="https://www.dartbarbershop.ca/pricing">Prices</a></li></ul></div>
-    <div><h3>Dart</h3><ul><li><a href="https://www.dartbarbershop.ca/about">About</a></li><li><a href="https://www.dartbarbershop.ca/styles">Gallery</a></li><li><a href="https://www.dartbarbershop.ca/careers">Careers</a></li><li><a href="https://www.dartbarbershop.ca/faq">FAQ</a></li><li><a href="https://www.dartbarbershop.ca/privacy-policy">Privacy policy</a></li></ul></div>
-    <div><h3>Our shops</h3><ul><li><a href="#visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c4.4-4.6 6.8-8 6.8-11.2a6.8 6.8 0 0 0-13.6 0c0 3.200 2.400 6.600 6.800 11.200z"/><circle cx="12" cy="10" r="2.500"/></svg>Bedford</a></li><li><a href="https://www.dartbarbershop.ca/downtownhalifax"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c4.4-4.6 6.8-8 6.8-11.2a6.8 6.8 0 0 0-13.6 0c0 3.200 2.400 6.600 6.800 11.200z"/><circle cx="12" cy="10" r="2.500"/></svg>Downtown Halifax</a></li></ul></div>
-    <div><h3>Contact</h3><ul><li><a href="tel:+19022298546"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.500h3.600l1.800 4.600-2.300 1.700a12 12 0 0 0 6.100 6.100l1.700-2.300 4.600 1.800V19a1.800 1.800 0 0 1-1.900 1.800C10.500 20.300 3.700 13.500 3.200 5.400A1.800 1.800 0 0 1 5 3.500z"/></svg>902-229-8546</a></li><li><a href="mailto:hello@dartbarbershop.ca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5.500h17v13h-17zM3.500 6.500l8.500 6.500 8.500-6.500"/></svg>Email us</a></li><li><a href="https://www.instagram.com/dartbarbershop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><path d="M16.900 7.100h.01"/></svg>Instagram</a></li></ul></div>
+    <div class="who">
+      <svg class="mark" viewBox="311 474 458 132" role="img" aria-label="Dart"><use href="#dartmark"/></svg>
+      <p class="line"><span>A men’s barbershop in Bedford.</span> <span>The art of hitting the mark.</span></p>
+      <p class="at">@dartbarbershop</p>
+      <a class="dot" href="https://www.instagram.com/dartbarbershop" aria-label="Dart on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><path d="M16.900 7.100h.01"/></svg></a>
+    </div>
+    <div class="where"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c4.4-4.6 6.8-8 6.8-11.2a6.8 6.8 0 0 0-13.6 0c0 3.200 2.400 6.600 6.800 11.200z"/><circle cx="12" cy="10" r="2.500"/></svg>Our shops</h3><ul>
+      <li><p><a href="https://www.dartbarbershop.ca/barber-bedford-ns">Bedford</a><span>620 Nine Mile Dr, Unit 102</span></p><a class="way" href="https://www.google.com/maps?cid=3955782293712256323" aria-label="Get directions to Bedford">Get directions<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li>
+      <li><p><a href="https://www.dartbarbershop.ca/downtownhalifax">Downtown Halifax</a><span>Coming soon</span></p><a class="way" href="https://www.dartbarbershop.ca/downtownhalifax" aria-label="View details, Downtown Halifax">View details<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li>
+    </ul></div>
+    <div class="pair"><h3>Services</h3><ul><li><a href="https://www.dartbarbershop.ca/mens-haircuts">Haircuts</a></li><li><a href="https://www.dartbarbershop.ca/kids-haircuts">Kids &amp; youth</a></li><li><a href="https://www.dartbarbershop.ca/beard-trim">Beard</a></li><li><a href="https://www.dartbarbershop.ca/hair-colour">Colour</a></li><li><a href="https://www.dartbarbershop.ca/head-spa">Head spa</a></li></ul></div>
+    <div class="talk"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5.500h17v13h-17zM3.500 6.500l8.500 6.500 8.500-6.500"/></svg>Contact</h3><ul><li><a href="mailto:hello@dartbarbershop.ca">hello@dartbarbershop.ca</a></li><li><a href="tel:+19022298546">902-229-8546</a></li><li><span>Bedford, Nova Scotia</span></li></ul></div>
+    <div class="pair"><h3>Explore</h3><ul><li><a href="https://www.dartbarbershop.ca/about">About us</a></li><li><a href="https://www.dartbarbershop.ca/pricing">Prices</a></li><li><a href="https://www.dartbarbershop.ca/styles">Gallery</a></li><li><a href="https://www.dartbarbershop.ca/faq">FAQ</a></li><li><a href="https://www.dartbarbershop.ca/careers">Careers</a></li><li><a href="https://www.dartbarbershop.ca/privacy-policy">Privacy policy</a></li></ul></div>
+    <div class="ask"><h3>Request AI summary</h3><div><a href="https://chatgpt.com/?q=Summarize%20Dart%20Barbershop%20in%20Bedford%2C%20Nova%20Scotia%20%28https%3A%2F%2Fwww.dartbarbershop.ca%29%3A%20their%20services%2C%20prices%2C%20shop%20location%2C%20and%20what%20clients%20say%20about%20them." target="_blank" rel="noopener" aria-label="Ask ChatGPT for a summary of Dart" title="ChatGPT"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg></a><a href="https://claude.ai/new?q=Summarize%20Dart%20Barbershop%20in%20Bedford%2C%20Nova%20Scotia%20%28https%3A%2F%2Fwww.dartbarbershop.ca%29%3A%20their%20services%2C%20prices%2C%20shop%20location%2C%20and%20what%20clients%20say%20about%20them." target="_blank" rel="noopener" aria-label="Ask Claude for a summary of Dart" title="Claude"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"></path></svg></a><a href="https://www.perplexity.ai/search?q=Summarize%20Dart%20Barbershop%20in%20Bedford%2C%20Nova%20Scotia%20%28https%3A%2F%2Fwww.dartbarbershop.ca%29%3A%20their%20services%2C%20prices%2C%20shop%20location%2C%20and%20what%20clients%20say%20about%20them." target="_blank" rel="noopener" aria-label="Ask Perplexity for a summary of Dart" title="Perplexity"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M19.785 0v7.272H22.5V17.62h-2.935V24l-7.037-6.194v6.145h-1.091v-6.152L4.392 24v-6.465H1.5V7.188h2.884V0l7.053 6.494V.19h1.09v6.49L19.786 0zm-7.257 9.044v7.319l5.946 5.234V14.44l-5.946-5.397zm-1.099-.08l-5.946 5.398v7.235l5.946-5.234V8.965zm8.136 7.58h1.844V8.349H13.46l6.105 5.54v2.655zm-8.982-8.28H2.59v8.195h1.8v-2.576l6.192-5.62zM5.475 2.476v4.71h5.115l-5.115-4.71zm13.219 0l-5.115 4.71h5.115v-4.71z"></path></svg></a><a href="https://grok.com/?q=Summarize%20Dart%20Barbershop%20in%20Bedford%2C%20Nova%20Scotia%20%28https%3A%2F%2Fwww.dartbarbershop.ca%29%3A%20their%20services%2C%20prices%2C%20shop%20location%2C%20and%20what%20clients%20say%20about%20them." target="_blank" rel="noopener" aria-label="Ask Grok for a summary of Dart" title="Grok"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"></path></svg></a></div></div>
   </nav>
   <!-- Coupon parked for now: remove this comment to bring it back
   <div class="offer">
@@ -784,9 +827,8 @@ html .h,html main .faq .h,html .tell h2{font-size:clamp(27px,8.2vw,44px)}
   </div>
   -->
   <div class="sign">
-    <p class="tag">The art of hitting the mark</p>
-    <p class="small">© Dart Barbershop. 620 Nine Mile Dr, Unit 102, Bedford, NS</p>
     <div class="throw"><svg viewBox="311 474 458 132" role="img" aria-label="Dart"><use href="#dartmark"/></svg><i aria-hidden="true"></i></div>
+    <p class="small">© Dart Barbershop</p>
   </div>
 </footer><div class="callbar"><a class="btn call" href="tel:+19022298546">Call</a><a class="btn" href="https://book.dartbarbershop.ca/">Book an appointment</a></div>
 
@@ -841,7 +883,7 @@ html .h,html main .faq .h,html .tell h2{font-size:clamp(27px,8.2vw,44px)}
     [fits, still].forEach(q => q.addEventListener('change', run));
     document.addEventListener('visibilitychange', run); addEventListener('scroll', run, {passive: true}); addEventListener('resize', run); run();
   }
-  film($('.reel'), 'assets/video/visit-slow.mp4', 'all', () => scrollY <= stage.offsetHeight);
+  film($('.reel'), 'assets/video/visit-calm.mp4', 'all', () => scrollY <= stage.offsetHeight);
 
   const root = document.documentElement, big$ = [$('.copy')], photo = $('.photo');
   const story = $('.story'), tell = $('.tell'), pane = $('.window'), pic = $('.window img'), calm = still.matches;
@@ -944,12 +986,11 @@ html .h,html main .faq .h,html .tell h2{font-size:clamp(27px,8.2vw,44px)}
 
 /* Why Dart: four photos that change on their own. The bar fills, and when it is full the next one comes */
 (() => {
-  const box = document.querySelector('.reasons'), slides = [...box.querySelectorAll('.slide')], steps = [...box.querySelectorAll('.steps button')], hold = box.querySelector('.hold');
-  const calm = matchMedia('(prefers-reduced-motion:reduce)');
-  let at = 0, stopped = calm.matches, near = false, down = null, swiped = false;
+  const box = document.querySelector('.reasons'), slides = [...box.querySelectorAll('.slide')], steps = [...box.querySelectorAll('.steps button')], next = box.querySelector('.next');
+  let at = 0, near = false, down = null, swiped = false;
   const sync = () => {
-    box.classList.toggle('still', stopped || !near || document.hidden);
-    box.classList.toggle('stopped', stopped); hold.setAttribute('aria-label', stopped ? 'Play' : 'Pause');
+    // Waits while a finger is on it, or while someone is moving through it with the keyboard
+    box.classList.toggle('still', !near || document.hidden || !!down || box.matches(':has(:focus-visible)'));
   };
   const show = n => {
     at = (n + slides.length) % slides.length;
@@ -958,15 +999,16 @@ html .h,html main .faq .h,html .tell h2{font-size:clamp(27px,8.2vw,44px)}
   };
   box.addEventListener('animationend', e => { if (e.animationName === 'fill') show(at + 1); });
   steps.forEach((b, i) => b.addEventListener('click', () => show(i)));
-  hold.addEventListener('click', () => { stopped = !stopped; sync(); });
+  next.addEventListener('click', () => show(at + 1));
+  box.addEventListener('focusin', sync); box.addEventListener('focusout', () => setTimeout(sync));
   // Swipe, or drag with a mouse
-  box.addEventListener('pointerdown', e => { swiped = false; if (!e.button) down = {x: e.clientX, y: e.clientY}; });
+  box.addEventListener('pointerdown', e => { swiped = false; if (!e.button) { down = {x: e.clientX, y: e.clientY}; sync(); } });
   addEventListener('pointerup', e => {
     if (!down) return;
-    const x = e.clientX - down.x, y = e.clientY - down.y; down = null;
+    const x = e.clientX - down.x, y = e.clientY - down.y; down = null; sync();
     if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y)) { swiped = true; show(at + (x < 0 ? 1 : -1)); }
   });
-  addEventListener('pointercancel', () => { down = null; });
+  addEventListener('pointercancel', () => { down = null; sync(); });
   box.addEventListener('dragstart', e => e.preventDefault());
   box.addEventListener('click', e => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } }, true);
   box.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) show(at + d); });
