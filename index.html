@@ -638,34 +638,47 @@ footer.base{padding-top:var(--pad)}
 .base .slab{margin:0 calc(var(--pad) - 12px);padding-inline:clamp(20px,3.3vw,56px)}
 @media (max-width:760px){.base .slab{gap:36px 12px;padding-inline:18px}}
 @media (max-width:360px){.base .slab{padding-inline:14px}}
-/* Footer content, in the same order as Feathers: logo, social, shops, services, contact, explore, AI summary */
+/* Footer: one heading, then quiet labels with clear content under each. Only three text styles */
 .base .slab{display:grid;grid-template-columns:1fr;gap:44px;padding-block:44px}
-.base .slab h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:0;border:0;color:#a9cdff;font:600 16px/1.3 var(--brand);letter-spacing:.01em;text-transform:none}
-.base .slab h3 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.base .slab li a,.base .slab li span{font-weight:500;font-size:16px}
-.base .slab .mark{display:block;width:148px;height:auto;fill:#fff}
-.base .slab .line{margin:22px 0 0;font-size:17px;line-height:1.55}
-.base .slab .at{margin:26px 0 12px;font-size:16px;color:#c9dcf7}
-.base .slab .dot{width:48px;height:48px;justify-content:center;border-radius:50%;background:#fff;color:var(--royal)}
-.base .slab .dot svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.where li{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:6px 0 14px}.where li p{margin:0;min-width:0}
-.base .slab .where li p a{min-height:34px;font-weight:600;font-size:17px}.base .slab .where li span{display:block;font-size:15px;line-height:1.4;color:#c9dcf7}
-.base .slab .where .way{flex:none;min-height:44px;margin-bottom:-11px;gap:6px;font-size:15px;white-space:nowrap}
-.base .slab .way .out{width:16px;height:16px;stroke:#fff;stroke-width:2}
-.pair ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
-.talk li span{display:flex;align-items:center;min-height:44px}
-.ask div{display:flex;gap:10px}
-.base .slab .ask a{width:48px;height:48px;min-height:0;justify-content:center;border:1.5px solid rgb(255 255 255/.4)}.ask svg{width:22px;height:22px}
-@media (hover:hover){.base .slab li a:hover{text-decoration:underline;text-underline-offset:4px}.base .slab .ask a:hover{border-color:#fff}}
+.base .slab .who{display:block;margin:0;padding:0}
+.base .slab .motto{margin:0;font:800 clamp(27px,8.2vw,32px)/1.2 var(--brand);letter-spacing:.012em;text-transform:uppercase}.motto span{display:block}
+.base .slab h3{margin:0 0 8px;padding:0;border:0;color:#8fc1ff;font:800 14px/1.3 var(--brand);letter-spacing:.04em;text-transform:uppercase}
+.base .slab li a{min-height:44px;font-weight:500;font-size:17px;line-height:1.35;color:#fff}
+.base .slab .where h3{margin-bottom:17px}.where li+li{margin-top:20px}
+.base .slab .where a{justify-content:space-between;gap:16px}
+.where b,.where small{display:block}.where b{font-weight:700}.where small{margin-top:2px;font-size:15px;font-weight:400;color:#cfe0f8}
+.base .slab .where svg{flex:none;width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pair ul{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.base .slab .ask h3{margin-bottom:14px}.ask div{display:flex;gap:10px}
+.base .slab .ask a{width:44px;height:44px;min-height:0;justify-content:center;background:rgb(255 255 255/.1)}.ask svg{width:20px;height:20px}
+@media (hover:hover){.base .slab li a:hover{text-decoration:underline;text-underline-offset:4px}.base .slab .ask a:hover{background:rgb(255 255 255/.2)}}
 .base .sign{padding-top:36px}.base .small{margin:20px 0 0}
-@media (max-width:360px){.base .slab .where .way{font-size:14px}.base .slab .where li span{font-size:14px}}
 @media (min-width:761px){
-  .base .slab{grid-template-columns:1.1fr 1.5fr 1fr 1fr;gap:52px clamp(28px,4vw,72px);padding-block:64px}
-  .who{grid-area:1/1}.where{grid-area:1/2}.slab .pair:nth-child(3){grid-area:1/3/3/4}.slab .pair:nth-child(5){grid-area:1/4/3/5}.ask{grid-area:2/1}.talk{grid-area:2/2}.pair ul{grid-template-columns:1fr}
+  .base .slab{grid-template-columns:repeat(4,1fr);gap:56px clamp(28px,4vw,72px);padding-block:64px}
+  .base .slab .who{grid-area:1/1/2/4}.base .slab .motto{font-size:clamp(32px,3.2vw,46px)}
+  .where{grid-area:2/1}.slab .pair:nth-child(3){grid-area:2/2}.slab .pair:nth-child(5){grid-area:2/3}.talk{grid-area:2/4}.ask{grid-area:1/4}
+  .pair ul{grid-template-columns:1fr}.base .slab .where a{justify-content:flex-start}
 }
-@media (min-width:761px) and (max-width:1020px){.base .slab{grid-template-columns:1fr 1.3fr}.slab .pair:nth-child(3){grid-area:3/1}.slab .pair:nth-child(5){grid-area:3/2}}
-.base .slab .line span{display:block}
-@media (max-width:760px){.base .slab .where li span,.base .slab .where .way{font-size:14px}.where li{gap:8px}}
+@media (min-width:761px) and (max-width:1020px){.base .slab{grid-template-columns:1fr 1fr}.base .slab .who{grid-area:1/1/2/3}.where{grid-area:2/1}.talk{grid-area:2/2}.slab .pair:nth-child(3){grid-area:3/1}.slab .pair:nth-child(5){grid-area:3/2}.ask{grid-area:4/1}}
+/* What clients say: heading and rating centred */
+html #reviews .h{margin-inline:0;text-align:center}
+#reviews .rate{justify-content:center}
+/* Footer contact: icon, what it does, then the detail. Same look as the shop rows */
+.base .slab .talk h3{margin-bottom:17px}.talk li+li{margin-top:16px}
+.base .slab .talk a{gap:14px}.talk b,.talk small{display:block}.talk b{font-weight:700}.talk small{margin-top:2px;font-size:15px;font-weight:400;color:#cfe0f8}
+.base .slab .talk svg,.base .slab .where svg{flex:none;width:24px;height:24px;fill:none;stroke:#8fc1ff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Footer container: white, with navy text */
+.base .slab{background:#fff;color:var(--deep)}
+.base .slab .motto,.base .slab li a{color:var(--deep)}
+.base .slab h3{color:var(--deep)}
+.base .slab .where small,.base .slab .talk small{color:#43566d}
+.base .slab .talk svg,.base .slab .where svg{stroke:var(--deep)}
+.base .slab .ask a{background:#eaf0f8;color:var(--deep)}
+.slab :focus-visible{outline-color:var(--deep)}
+@media (hover:hover){.base .slab .ask a:hover{background:#d9e4f2}}
+.base .slab .ask svg{fill:var(--deep)}
+/* The page behind is the same navy; a second layer here drew a hairline */
+footer.base{background:none}
 </style>
 </head>
 <body>
@@ -804,18 +817,13 @@ footer.base{padding-top:var(--pad)}
 
 <footer class="base">
   <nav class="slab" aria-label="Footer">
-    <div class="who">
-      <svg class="mark" viewBox="311 474 458 132" role="img" aria-label="Dart"><use href="#dartmark"/></svg>
-      <p class="line"><span>A men’s barbershop in Bedford.</span> <span>The art of hitting the mark.</span></p>
-      <p class="at">@dartbarbershop</p>
-      <a class="dot" href="https://www.instagram.com/dartbarbershop" aria-label="Dart on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><path d="M16.900 7.100h.01"/></svg></a>
-    </div>
-    <div class="where"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c4.4-4.6 6.8-8 6.8-11.2a6.8 6.8 0 0 0-13.6 0c0 3.200 2.400 6.600 6.800 11.200z"/><circle cx="12" cy="10" r="2.500"/></svg>Our shops</h3><ul>
-      <li><p><a href="https://www.dartbarbershop.ca/barber-bedford-ns">Bedford</a><span>620 Nine Mile Dr, Unit 102</span></p><a class="way" href="https://www.google.com/maps?cid=3955782293712256323" aria-label="Get directions to Bedford">Get directions<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li>
-      <li><p><a href="https://www.dartbarbershop.ca/downtownhalifax">Downtown Halifax</a><span>Coming soon</span></p><a class="way" href="https://www.dartbarbershop.ca/downtownhalifax" aria-label="View details, Downtown Halifax">View details<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li>
+    <div class="who"><p class="motto"><span>The art of</span> <span>hitting the mark</span></p></div>
+    <div class="where"><h3>Our shops</h3><ul>
+      <li><a href="https://www.google.com/maps?cid=3955782293712256323" aria-label="Bedford, 620 Nine Mile Dr, Unit 102. Get directions"><span><b>Bedford</b><small>620 Nine Mile Dr, Unit 102</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c4.4-4.6 6.8-8 6.8-11.2a6.8 6.8 0 0 0-13.6 0c0 3.200 2.400 6.600 6.800 11.200z"/><circle cx="12" cy="10" r="2.500"/></svg></a></li>
+      <li><a href="https://www.dartbarbershop.ca/downtownhalifax"><span><b>Downtown Halifax</b><small>Coming soon</small></span></a></li>
     </ul></div>
     <div class="pair"><h3>Services</h3><ul><li><a href="https://www.dartbarbershop.ca/mens-haircuts">Haircuts</a></li><li><a href="https://www.dartbarbershop.ca/kids-haircuts">Kids &amp; youth</a></li><li><a href="https://www.dartbarbershop.ca/beard-trim">Beard</a></li><li><a href="https://www.dartbarbershop.ca/hair-colour">Colour</a></li><li><a href="https://www.dartbarbershop.ca/head-spa">Head spa</a></li></ul></div>
-    <div class="talk"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5.500h17v13h-17zM3.500 6.500l8.500 6.500 8.500-6.500"/></svg>Contact</h3><ul><li><a href="mailto:hello@dartbarbershop.ca">hello@dartbarbershop.ca</a></li><li><a href="tel:+19022298546">902-229-8546</a></li><li><span>Bedford, Nova Scotia</span></li></ul></div>
+    <div class="talk"><h3>Contact</h3><ul><li><a href="tel:+19022298546"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.500h3.600l1.800 4.600-2.300 1.700a12 12 0 0 0 6.100 6.100l1.700-2.300 4.600 1.800V19a1.800 1.800 0 0 1-1.900 1.800C10.500 20.300 3.700 13.500 3.200 5.400A1.800 1.800 0 0 1 5 3.500z"/></svg><span><b>Call us</b><small>902-229-8546</small></span></a></li><li><a href="mailto:hello@dartbarbershop.ca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5.500h17v13h-17zM3.500 6.500l8.500 6.500 8.500-6.500"/></svg><span><b>Email us</b><small>hello@dartbarbershop.ca</small></span></a></li><li><a href="https://www.instagram.com/dartbarbershop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><path d="M16.900 7.100h.01"/></svg><span><b>Follow us</b><small>@dartbarbershop on Instagram</small></span></a></li></ul></div>
     <div class="pair"><h3>Explore</h3><ul><li><a href="https://www.dartbarbershop.ca/about">About us</a></li><li><a href="https://www.dartbarbershop.ca/pricing">Prices</a></li><li><a href="https://www.dartbarbershop.ca/styles">Gallery</a></li><li><a href="https://www.dartbarbershop.ca/faq">FAQ</a></li><li><a href="https://www.dartbarbershop.ca/careers">Careers</a></li><li><a href="https://www.dartbarbershop.ca/privacy-policy">Privacy policy</a></li></ul></div>
     <div class="ask"><h3>Request AI summary</h3><div><a href="https://chatgpt.com/?q=Summarize%20Dart%20Barbershop%20in%20Bedford%2C%20Nova%20Scotia%20%28https%3A%2F%2Fwww.dartbarbershop.ca%29%3A%20their%20services%2C%20prices%2C%20shop%20location%2C%20and%20what%20clients%20say%20about%20them." target="_blank" rel="noopener" aria-label="Ask ChatGPT for a summary of Dart" title="ChatGPT"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg></a><a href="https://claude.ai/new?q=Summarize%20Dart%20Barbershop%20in%20Bedford%2C%20Nova%20Scotia%20%28https%3A%2F%2Fwww.dartbarbershop.ca%29%3A%20their%20services%2C%20prices%2C%20shop%20location%2C%20and%20what%20clients%20say%20about%20them." target="_blank" rel="noopener" aria-label="Ask Claude for a summary of Dart" title="Claude"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"></path></svg></a><a href="https://www.perplexity.ai/search?q=Summarize%20Dart%20Barbershop%20in%20Bedford%2C%20Nova%20Scotia%20%28https%3A%2F%2Fwww.dartbarbershop.ca%29%3A%20their%20services%2C%20prices%2C%20shop%20location%2C%20and%20what%20clients%20say%20about%20them." target="_blank" rel="noopener" aria-label="Ask Perplexity for a summary of Dart" title="Perplexity"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M19.785 0v7.272H22.5V17.62h-2.935V24l-7.037-6.194v6.145h-1.091v-6.152L4.392 24v-6.465H1.5V7.188h2.884V0l7.053 6.494V.19h1.09v6.49L19.786 0zm-7.257 9.044v7.319l5.946 5.234V14.44l-5.946-5.397zm-1.099-.08l-5.946 5.398v7.235l5.946-5.234V8.965zm8.136 7.58h1.844V8.349H13.46l6.105 5.54v2.655zm-8.982-8.28H2.59v8.195h1.8v-2.576l6.192-5.62zM5.475 2.476v4.71h5.115l-5.115-4.71zm13.219 0l-5.115 4.71h5.115v-4.71z"></path></svg></a><a href="https://grok.com/?q=Summarize%20Dart%20Barbershop%20in%20Bedford%2C%20Nova%20Scotia%20%28https%3A%2F%2Fwww.dartbarbershop.ca%29%3A%20their%20services%2C%20prices%2C%20shop%20location%2C%20and%20what%20clients%20say%20about%20them." target="_blank" rel="noopener" aria-label="Ask Grok for a summary of Dart" title="Grok"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"></path></svg></a></div></div>
   </nav>
