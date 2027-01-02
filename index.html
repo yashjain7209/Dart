@@ -413,15 +413,6 @@ footer.base{display:block;position:relative;isolation:isolate;overflow:hidden;pa
 .base .tag{font-weight:800;font-size:20px;line-height:1.3;text-transform:uppercase;margin:0}
 .base .small{font-weight:400;font-size:15px;line-height:1.5;margin:8px 0 32px;opacity:.8}
 .base .sign svg{display:block;width:calc(100% + 2*(var(--pad) - 12px));height:auto;margin:0 calc(12px - var(--pad));fill:#fff}
-/* Instagram strip: the middle photo is large, its neighbours smaller */
-.insta{margin:56px calc(-1*var(--pad)) 0}
-.insta p{text-align:center;font-weight:800;font-size:17px;text-transform:uppercase;margin:0 0 22px}
-.insta p a{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;padding-block:12px}
-.reel5{--w:min(56vw,300px);display:flex;gap:0;list-style:none;margin:0;padding:0 calc(50% - var(--w)/2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.reel5::-webkit-scrollbar{display:none}
-.reel5 li{flex:none;width:var(--w);scroll-snap-align:center}
-.reel5 button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;transform:scale(var(--s,.86));will-change:transform}
-.reel5 img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
 @media (max-width:760px){
   .offer{padding-top:72vw;background:linear-gradient(#001323,rgb(0 19 35/.25) 60px,rgb(0 19 35/.1) 45vw,#001323 91vw),url(assets/page/mist.jpg) 0 0/100% auto no-repeat,#001323}
   .slab{grid-template-columns:1fr 1fr;padding:36px 20px 28px}
@@ -509,13 +500,6 @@ footer.base{display:block;position:relative;isolation:isolate;overflow:hidden;pa
 .shot{position:relative}
 /* White to blue: the whole screen changes colour when the gallery arrives */
 .shots .sec{padding-top:clamp(72px,9vw,150px)}
-.shots.flips{background:#fff;scroll-margin-top:32px}.shots.flips.lamp,#team.lamp{background:var(--night)}
-.shots.flips .sec{background:none;padding-top:0}
-#team .h,#team h3,#team p{transition:color .8s ease-in-out}
-#team.lamp .h,#team.lamp h3,#team.lamp p{color:#fff;border-color:rgb(255 255 255/.5)}
-.flips .sec,.flips .flow{opacity:0;transform:translateY(28px);transition:opacity .3s,transform 0s .3s}
-.flips.lamp .sec,.flips.lamp .flow{opacity:1;transform:none;transition:opacity .6s .35s ease-out,transform .9s .35s cubic-bezier(.16,1,.3,1)}
-.flips.lamp .flow{transition-delay:.42s}
 /* Gallery: photos drift past on their own; drag to move them */
 .shots{padding-bottom:clamp(64px,8vw,120px);background:var(--night)}
 .shots .sec{flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
@@ -547,17 +531,7 @@ footer.base{border-top:0}
 @media (min-width:761px){#why .vals{grid-template-columns:1fr 1fr;gap:56px clamp(32px,5vw,80px);margin-top:56px}}
 /* Shops: one shared button on every card, lined up along the bottom */
 .two li{display:flex;flex-direction:column}.two .pic{flex:none}
-.two .btn.more{margin-top:auto;width:100%;min-height:54px}.two .go{margin-bottom:18px}
-@media (min-width:761px){.two .btn.more{width:auto;align-self:flex-start;padding:0 40px}}
-/* Instagram: its own section, on a navy one step lighter than the reviews */
-.insta{margin:0;padding:clamp(64px,8vw,120px) 0;background:var(--deep);color:#fff}
-.insta h2{margin:0 var(--pad) 36px;text-align:center;font:800 clamp(28px,7.6vw,60px)/1.2 var(--brand);letter-spacing:-.018em;text-transform:uppercase}
-.insta h2 a{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:2px}
-.reel5 button{position:relative}
 /* Black layer over the middle photo, so it reads as a paused video */
-.reel5 button::after{content:"";position:absolute;inset:0;background:rgb(0 0 0/.45);opacity:var(--p,0);pointer-events:none}
-.reel5 .play{position:absolute;z-index:1;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;padding:20px;border-radius:50%;background:#fff;fill:var(--deep);opacity:var(--p,0);transition:scale .2s}
-@media (hover:hover){.reel5 button:hover .play{scale:1.08}}
 /* Common questions: no lines, just space */
 .faq details,.faq details:first-child{border:0}
 .faq summary{min-height:64px}
@@ -568,6 +542,97 @@ footer.base{padding-top:0}
 .base .slab li a{font-size:15px;gap:9px}
 .base .slab li svg{flex:none;width:18px;height:18px;fill:none;stroke:#8fc1ff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:360px){.base .slab li a{font-size:14px;gap:7px}}
+/* About: the photo rises behind the text and melts into the navy, so both read as one section */
+.tell,.know{position:relative;z-index:1}
+.window{margin-top:-72px;-webkit-mask-image:linear-gradient(transparent,rgb(0 0 0/.12) 12%,rgb(0 0 0/.55) 28%,#000 48%);mask-image:linear-gradient(transparent,rgb(0 0 0/.12) 12%,rgb(0 0 0/.55) 28%,#000 48%)}
+@media (min-width:761px){.window{margin-top:-13vw}}
+/* Hero: one heading, in capitals, above the buttons. Full width so the opening scissors still part to the right edge */
+.copy{left:var(--pad);right:var(--pad);width:auto}
+.copy .lead{margin-bottom:clamp(22px,2.2vw,34px)}
+.copy .lead h1{font:800 clamp(40px,4.3vw,76px)/1.08 var(--brand);letter-spacing:-.018em;text-transform:uppercase;text-wrap:initial;margin-left:-.04em}
+.copy .ctas{max-width:400px}
+@media (max-width:760px),(max-aspect-ratio:1/1){.copy .lead h1{font-size:clamp(26px,min(8.7vw,5svh),64px)}.copy .ctas{max-width:none}}
+@media (min-width:560px) and (max-aspect-ratio:1/1){.copy .ctas{max-width:460px}}
+@media (max-height:480px) and (min-aspect-ratio:1/1){.copy{left:var(--pad);width:auto}.copy .lead h1{font-size:30px}.copy .lead{margin-bottom:16px}}
+/* White to navy around the barbers; the gallery is white */
+.shots,.shots .sec{background:none}.shots.cream{background:#fff;scroll-margin-top:32px}.shots .sec{padding-top:0}
+.flow:focus-visible{outline-color:var(--deep)}
+#services.lamp,#team.lamp,#gallery.lamp{background:var(--night)}
+/* Text flips quickly while the background is halfway, so it never sits grey on grey */
+#services .h,#services .text,#team .h,#team h3,#team p,#gallery .h,#gallery .under{transition:color .2s .3s linear}
+#services.lamp .h,#services.lamp .text,#team.lamp .h,#team.lamp h3,#team.lamp p,#gallery.lamp .h,#gallery.lamp .under{color:#fff}
+@media (min-width:761px){.svc .n,.svc .d,.svc .from{transition:color .2s .3s linear}#services.lamp .n,#services.lamp .d,#services.lamp .from{color:#fff}}
+#team.enter .h{animation:none}
+#team.enter .h,#team.enter .crew{opacity:0;transition:color .2s .3s linear,opacity .25s ease-out}
+#team.enter.met .h,#team.enter.met .crew{opacity:1;transition:color .2s .3s linear,opacity .6s .45s ease-out}
+#team.enter:not(.met) .h{color:#fff}
+/* Barbers: centred */
+#team{text-align:center;--card:66vw}#team .h{margin-inline:auto}
+.crew{padding-inline:calc(50% - var(--card)/2);scroll-padding-left:0}
+.crew li{width:var(--card);scroll-snap-align:center}
+@media (min-width:761px){#team{--card:min(34vw,480px)}.crew li{width:var(--card)}}
+/* Headings: more room between the letters and the lines */
+html .h,html main .faq .h,html .tell h2,html .copy .lead h1{letter-spacing:.012em;line-height:1.2}
+html .two .soon p{letter-spacing:.012em;line-height:1.16}
+html .crew h3,html .two h3,html .vals b,html .svc .n,html .base .slab h3,html .base .tag{letter-spacing:.015em}
+/* One size for every section heading, just under the hero's */
+html .h,html main .faq .h,html .tell h2{font-size:clamp(27px,8.2vw,44px)}
+@media (min-width:761px){html .h,html main .faq .h,html .tell h2{font-size:clamp(40px,3.9vw,60px)}}
+#gallery+#why{position:relative;margin-top:-1.5px;border-top:0;padding-top:0}
+/* Why Dart: full-width photo carousel */
+#why{padding-bottom:0}#why>.h{margin:0;padding:0 var(--pad) clamp(28px,3vw,44px);text-align:left}
+.reasons{position:relative;height:clamp(520px,76svh,680px);overflow:hidden;background:var(--night);color:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease-in-out,visibility 0s .9s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .9s ease-in-out}
+.slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 22%,rgb(0 19 35/.62) 52%,rgb(0 19 35/.93) 78%,#001323)}
+.say-why{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:84px}
+.cream .say-why h3{margin:0;color:#fff;font:800 clamp(27px,8.2vw,44px)/1.2 var(--brand);letter-spacing:.012em;text-transform:uppercase}
+.say-why p{margin:8px 0 20px;max-width:27em;font-size:17px;line-height:1.5;text-wrap:balance}
+.cream .say-why .btn:not(.line):not(.call){background:#fff;color:var(--ink);min-height:50px}.cream .say-why .btn:not(.line):not(.call):hover{background:#dfe6f1}
+.steps{position:absolute;z-index:2;left:calc(var(--pad) - 4px);bottom:22px;display:flex}
+.steps button{width:26px;height:44px;padding:0 4px;border:0;background:none;cursor:pointer;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.steps button.on{width:76px}
+.steps button::before,.steps i{content:"";display:block;height:4px}
+.steps button{position:relative}.steps button::before{background:rgb(255 255 255/.5)}
+.steps i{position:absolute;left:4px;right:4px;top:50%;margin-top:-2px;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.steps .on i{animation:fill 5.5s linear forwards}.still .steps .on i{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+.hold{position:absolute;z-index:2;right:var(--pad);bottom:22px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgb(255 255 255/.18);cursor:pointer}
+.hold svg{display:block;width:24px;height:24px;margin:10px;fill:#fff}.hold .go,.stopped .hold .ii{display:none}.stopped .hold .go{display:block}
+.reasons :focus-visible{outline-color:#fff}
+@media (min-width:761px){
+  .reasons{height:clamp(520px,82svh,820px)}
+  .slide img{object-position:50% 35%}
+  .slide::after{background:linear-gradient(90deg,rgb(0 19 35/.86),rgb(0 19 35/.5) 38%,transparent 68%),linear-gradient(transparent 55%,#001323)}
+  .say-why{bottom:112px}.cream .say-why h3{font-size:clamp(40px,3.9vw,60px)}.say-why p{font-size:20px;margin:10px 0 26px}
+  .steps,.hold{bottom:36px}
+}
+@media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:none}.steps .on i{animation:none;transform:none}.hold{display:none}}
+/* Phones: these two photos sit higher and melt into the navy, so the faces clear the text */
+@media (max-aspect-ratio:1/1){
+  .slide:nth-child(2) img{height:84%;object-position:50% 70%}.slide:nth-child(3) img{height:76%}
+  .slide:nth-child(2) img,.slide:nth-child(3) img{-webkit-mask-image:linear-gradient(#000 66%,transparent);mask-image:linear-gradient(#000 66%,transparent)}
+  .slide:nth-child(2)::after,.slide:nth-child(3)::after{background:linear-gradient(transparent 36%,rgb(0 19 35/.5) 60%,rgb(0 19 35/.9) 78%,#001323)}
+}
+/* Barbers on the move: cards stacked in the middle, placed by the script */
+.crew.live{display:grid;justify-content:center;overflow:hidden;padding-inline:0;touch-action:pan-y}
+.crew.live li{grid-area:1/1;will-change:transform,filter}
+/* Reviews on plain white, no colour change; the shops carry straight on */
+#reviews{background:#fff;color:var(--ink)}#reviews .five svg{fill:var(--deep)}#reviews .rate b{color:var(--deep)}
+#visit{padding-top:0}
+/* One button for both shops */
+.places .btn.more{display:flex;width:100%;min-height:54px;margin-top:28px}
+@media (min-width:761px){.places .btn.more{width:fit-content;padding:0 40px;margin-top:36px}}
+/* Hero film (from dartbarbershop.ca): full screen on phones, the right-hand side on wide screens */
+@media (min-aspect-ratio:1001/1000){
+  .lit{display:none}.photo>picture img{filter:none}
+  .reel{display:block;position:absolute;right:0;top:0;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;pointer-events:none}.reel.on{opacity:1}
+  .photo img,.reel{width:56%;object-position:50% 22%}
+  .photo::after{background:linear-gradient(90deg,var(--night) 44%,rgb(0 19 35/.5) 58%,transparent 76%),linear-gradient(rgb(0 19 35/.6),transparent 22%),linear-gradient(transparent 70%,rgb(0 19 35/.6))}
+}
+@media (max-aspect-ratio:1/1){.reel,.photo img{object-position:58% 0}}
+@media (prefers-reduced-motion:reduce){.reel{display:none}}
 </style>
 </head>
 <body>
@@ -586,13 +651,12 @@ footer.base{padding-top:0}
 <div class="open">
 <section class="stage">
   <div class="photo">
-    <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/video/hero-phone.jpg"><img src="assets/v4/sit.jpg" alt="A client in the chair as a Dart barber lines up the clippers" fetchpriority="high"></picture>
-    <div class="lit" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/video/hero-phone.jpg"><img src="assets/v4/sit.jpg" alt=""></picture></div>
+    <picture><img src="assets/video/visit-slow.jpg" width="720" height="1280" alt="A Dart barber blow-drying a client’s finished cut" fetchpriority="high"></picture>
+    <div class="lit" aria-hidden="true"><picture><img src="assets/video/visit-slow.jpg" alt=""></picture></div>
     <video class="reel" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
   </div>
-  <p class="big" aria-hidden="true"></p>
   <div class="copy">
-    <div class="lead"><h1>Men’s haircuts and beard trims in Bedford</h1><svg class="snip" viewBox="404 157 142 105" aria-hidden="true"><defs><clipPath id="sa"><path d="M404 209H468L478 201V157H546V262H404Z"/></clipPath><clipPath id="sb"><path d="M404 157H478V201L468 209H404Z"/></clipPath></defs><g class="blades" transform="matrix(-1 0 0 1 950 0)"><g class="ba"><path clip-path="url(#sa)" d="M437.82 222.16C423.87 224.51 427.68 248.62 443.97 244.18C457.60 240.47 453.89 219.45 437.82 222.16M482.02 206.32C477.50 201.80 470.46 208.14 474.86 212.84C479.06 217.32 486.52 210.83 482.02 206.32M440.43 174.51C422.60 175.77 428.58 203.16 445.66 196.51C457.62 191.85 453.26 173.60 440.43 174.51M535.42 176.13C528.68 181.85 521.31 187.18 514.08 192.36C503.28 200.08 489.89 210.21 478.32 216.28C469.74 220.79 459.99 221.50 457.74 232.62C457.54 233.60 457.74 234.69 457.50 235.82C455.25 246.20 445.10 252.53 434.81 249.01C430.88 247.66 427.76 242.78 423.35 245.90C422.50 246.51 422.23 247.44 421.58 247.99C419.11 250.06 416.57 250.15 413.46 249.96L423.22 233.32C424.93 222.35 434.06 213.90 445.58 217.21C452.04 219.06 451.07 222.14 458.26 217.26C459.92 216.14 465.00 211.32 466.16 210.97C467.33 210.63 470.80 212.24 471.01 213.47C472.99 212.68 470.72 211.53 469.68 210.72C466.54 208.26 457.42 200.82 454.18 200.03C450.37 199.10 447.37 202.11 443.62 202.63C426.51 204.99 416.95 183.85 430.63 172.90C439.29 165.98 452.85 169.44 456.91 179.70C459.17 185.41 456.72 188.77 461.33 194.16C464.75 198.15 472.45 200.11 477.24 202.34C478.02 202.44 478.65 202.11 479.33 201.84C482.88 200.42 487.87 196.71 491.61 194.79C505.67 187.54 520.64 181.77 535.42 176.13"/></g><g class="bb"><path clip-path="url(#sb)" d="M437.82 222.16C423.87 224.51 427.68 248.62 443.97 244.18C457.60 240.47 453.89 219.45 437.82 222.16M482.02 206.32C477.50 201.80 470.46 208.14 474.86 212.84C479.06 217.32 486.52 210.83 482.02 206.32M440.43 174.51C422.60 175.77 428.58 203.16 445.66 196.51C457.62 191.85 453.26 173.60 440.43 174.51M535.42 176.13C528.68 181.85 521.31 187.18 514.08 192.36C503.28 200.08 489.89 210.21 478.32 216.28C469.74 220.79 459.99 221.50 457.74 232.62C457.54 233.60 457.74 234.69 457.50 235.82C455.25 246.20 445.10 252.53 434.81 249.01C430.88 247.66 427.76 242.78 423.35 245.90C422.50 246.51 422.23 247.44 421.58 247.99C419.11 250.06 416.57 250.15 413.46 249.96L423.22 233.32C424.93 222.35 434.06 213.90 445.58 217.21C452.04 219.06 451.07 222.14 458.26 217.26C459.92 216.14 465.00 211.32 466.16 210.97C467.33 210.63 470.80 212.24 471.01 213.47C472.99 212.68 470.72 211.53 469.68 210.72C466.54 208.26 457.42 200.82 454.18 200.03C450.37 199.10 447.37 202.11 443.62 202.63C426.51 204.99 416.95 183.85 430.63 172.90C439.29 165.98 452.85 169.44 456.91 179.70C459.17 185.41 456.72 188.77 461.33 194.16C464.75 198.15 472.45 200.11 477.24 202.34C478.02 202.44 478.65 202.11 479.33 201.84C482.88 200.42 487.87 196.71 491.61 194.79C505.67 187.54 520.64 181.77 535.42 176.13"/><path d="M536.70 240.08C524.79 236.94 512.87 233.28 501.38 228.82C494.95 226.32 487.20 223.20 481.30 219.71C476.66 216.96 479.37 217.52 482.73 215.54C484.05 214.76 489.47 210.82 490.33 211.06Z"/></g><path d="M479.91 207.58C482.69 210.21 478.11 213.76 476.13 210.71C474.59 208.35 477.96 205.72 479.91 207.58"/></g></svg></div>
+    <div class="lead"><h1>Men’s haircuts<br> and beard trims<br> in Bedford</h1><svg class="snip" viewBox="404 157 142 105" aria-hidden="true"><defs><clipPath id="sa"><path d="M404 209H468L478 201V157H546V262H404Z"/></clipPath><clipPath id="sb"><path d="M404 157H478V201L468 209H404Z"/></clipPath></defs><g class="blades" transform="matrix(-1 0 0 1 950 0)"><g class="ba"><path clip-path="url(#sa)" d="M437.82 222.16C423.87 224.51 427.68 248.62 443.97 244.18C457.60 240.47 453.89 219.45 437.82 222.16M482.02 206.32C477.50 201.80 470.46 208.14 474.86 212.84C479.06 217.32 486.52 210.83 482.02 206.32M440.43 174.51C422.60 175.77 428.58 203.16 445.66 196.51C457.62 191.85 453.26 173.60 440.43 174.51M535.42 176.13C528.68 181.85 521.31 187.18 514.08 192.36C503.28 200.08 489.89 210.21 478.32 216.28C469.74 220.79 459.99 221.50 457.74 232.62C457.54 233.60 457.74 234.69 457.50 235.82C455.25 246.20 445.10 252.53 434.81 249.01C430.88 247.66 427.76 242.78 423.35 245.90C422.50 246.51 422.23 247.44 421.58 247.99C419.11 250.06 416.57 250.15 413.46 249.96L423.22 233.32C424.93 222.35 434.06 213.90 445.58 217.21C452.04 219.06 451.07 222.14 458.26 217.26C459.92 216.14 465.00 211.32 466.16 210.97C467.33 210.63 470.80 212.24 471.01 213.47C472.99 212.68 470.72 211.53 469.68 210.72C466.54 208.26 457.42 200.82 454.18 200.03C450.37 199.10 447.37 202.11 443.62 202.63C426.51 204.99 416.95 183.85 430.63 172.90C439.29 165.98 452.85 169.44 456.91 179.70C459.17 185.41 456.72 188.77 461.33 194.16C464.75 198.15 472.45 200.11 477.24 202.34C478.02 202.44 478.65 202.11 479.33 201.84C482.88 200.42 487.87 196.71 491.61 194.79C505.67 187.54 520.64 181.77 535.42 176.13"/></g><g class="bb"><path clip-path="url(#sb)" d="M437.82 222.16C423.87 224.51 427.68 248.62 443.97 244.18C457.60 240.47 453.89 219.45 437.82 222.16M482.02 206.32C477.50 201.80 470.46 208.14 474.86 212.84C479.06 217.32 486.52 210.83 482.02 206.32M440.43 174.51C422.60 175.77 428.58 203.16 445.66 196.51C457.62 191.85 453.26 173.60 440.43 174.51M535.42 176.13C528.68 181.85 521.31 187.18 514.08 192.36C503.28 200.08 489.89 210.21 478.32 216.28C469.74 220.79 459.99 221.50 457.74 232.62C457.54 233.60 457.74 234.69 457.50 235.82C455.25 246.20 445.10 252.53 434.81 249.01C430.88 247.66 427.76 242.78 423.35 245.90C422.50 246.51 422.23 247.44 421.58 247.99C419.11 250.06 416.57 250.15 413.46 249.96L423.22 233.32C424.93 222.35 434.06 213.90 445.58 217.21C452.04 219.06 451.07 222.14 458.26 217.26C459.92 216.14 465.00 211.32 466.16 210.97C467.33 210.63 470.80 212.24 471.01 213.47C472.99 212.68 470.72 211.53 469.68 210.72C466.54 208.26 457.42 200.82 454.18 200.03C450.37 199.10 447.37 202.11 443.62 202.63C426.51 204.99 416.95 183.85 430.63 172.90C439.29 165.98 452.85 169.44 456.91 179.70C459.17 185.41 456.72 188.77 461.33 194.16C464.75 198.15 472.45 200.11 477.24 202.34C478.02 202.44 478.65 202.11 479.33 201.84C482.88 200.42 487.87 196.71 491.61 194.79C505.67 187.54 520.64 181.77 535.42 176.13"/><path d="M536.70 240.08C524.79 236.94 512.87 233.28 501.38 228.82C494.95 226.32 487.20 223.20 481.30 219.71C476.66 216.96 479.37 217.52 482.73 215.54C484.05 214.76 489.47 210.82 490.33 211.06Z"/></g><path d="M479.91 207.58C482.69 210.21 478.11 213.76 476.13 210.71C474.59 208.35 477.96 205.72 479.91 207.58"/></g></svg></div>
     <div class="ctas"><a class="btn" href="https://book.dartbarbershop.ca/">Book an appointment</a><a class="btn line" href="#services">See prices</a></div>
   </div>
 </section>
@@ -633,7 +697,7 @@ footer.base{padding-top:0}
   </ul>
 </section>
 
-<section class="shots" id="gallery">
+<section class="shots cream" id="gallery">
   <div class="sec"><h2 class="h">Fresh from<br>the chair</h2><a class="under" href="https://www.instagram.com/dartbarbershop">Follow @dartbarbershop</a></div>
   <div class="flow" data-time="60" tabindex="0" role="group" aria-label="Photos from the chair. Drag to move, tap to pause."><ul>
     <li class="shot"><img src="assets/gallery/wash.jpg" width="900" height="1260" loading="lazy" draggable="false" alt="Barber rinsing a client's hair at the basin"></li>
@@ -646,28 +710,37 @@ footer.base{padding-top:0}
   </ul></div>
 </section>
 
-<section class="sec cream" id="why">
+<section class="cream" id="why">
   <h2 class="h">Why Dart</h2>
-  <ul class="vals">
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Precision</b>Every detail matters, from the first line to the last check in the mirror.</div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.600l2.900-.700 2.200 9.100h7.400v3.200H6.800zM9 8.600h6.300V12M11.700 15.200v5.600M7.700 20.800h8M16.500 15.200l2.100 3.600h2.600"/></svg><div><b>Hospitality</b>Walk-ins are welcome. Booking ahead means a chair is ready for you.</div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.800c3.900 4.500 6.300 7.700 6.300 11.100a6.300 6.300 0 0 1-12.600 0c0-3.400 2.400-6.600 6.300-11.100zM9 14.200a3 3 0 0 0 3 3"/></svg><div><b>Premium care</b>Add a head spa, scalp treatment or face wash to your cut.</div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.800l7.500 2.800v5.600c0 4.700-3.100 8.100-7.500 10-4.400-1.900-7.500-5.300-7.500-10V5.600zM8.600 11.900l2.400 2.400 4.400-4.700"/></svg><div><b>Trust</b>You see the price before you sit down.</div></li>
-  </ul>
+  <div class="reasons" role="region" aria-roledescription="carousel" aria-label="Why Dart">
+    <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 of 4">
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/why/precision-tall.jpg"><img src="assets/why/precision.jpg" width="2000" height="1125" loading="lazy" draggable="false" alt="Barber lining up a client’s hairline with a gold trimmer"></picture>
+      <div class="say-why"><h3>Precision</h3><p>Every detail matters, from the first line to the last check in the mirror.</p><a class="btn" href="https://www.dartbarbershop.ca/mens-haircuts">See haircuts</a></div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/why/hospitality-tall.jpg"><img src="assets/why/hospitality.jpg" width="2000" height="1125" loading="lazy" draggable="false" alt="Barber combing a client’s hair in the chair"></picture>
+      <div class="say-why"><h3>Hospitality</h3><p>Walk-ins are welcome. Booking ahead means a chair is ready for you.</p><a class="btn" href="https://book.dartbarbershop.ca/">Book now</a></div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/why/care-tall.jpg"><img src="assets/why/care.jpg" width="2000" height="1125" loading="lazy" draggable="false" alt="Client relaxing while his hair is rinsed at the basin"></picture>
+      <div class="say-why"><h3>Premium care</h3><p>Add a head spa, scalp treatment or face wash to your cut.</p><a class="btn" href="https://www.dartbarbershop.ca/head-spa">See head spa</a></div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/why/trust-tall.jpg"><img src="assets/why/trust.jpg" width="2000" height="1125" loading="lazy" draggable="false" alt="Client leaning back while a barber trims his neckline"></picture>
+      <div class="say-why"><h3>Trust</h3><p>You see the price before you sit down.</p><a class="btn" href="https://www.dartbarbershop.ca/pricing">See prices</a></div>
+    </div>
+    <div class="steps"><button type="button" aria-label="Show Precision"><i></i></button><button type="button" aria-label="Show Hospitality"><i></i></button><button type="button" aria-label="Show Premium care"><i></i></button><button type="button" aria-label="Show Trust"><i></i></button></div>
+    <button class="hold" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ii" d="M8.500 6.500h2.500v11H8.500zM13 6.500h2.500v11H13z"/><path class="go" d="M9 6l9 6-9 6z"/></svg></button>
+  </div>
 </section>
 
-<section class="sec say" id="reviews">
+<section class="sec cream say" id="reviews">
   <h2 class="h">What<br>clients say</h2>
   <p class="rate"><b>5.0</b><span class="five" role="img" aria-label="out of 5 stars"><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></span><span>32 reviews on Google</span></p>
   <!-- Google reviews, word for word -->
   <div class="run" tabindex="0" role="group" aria-label="Client reviews from Google. Drag to move, tap to pause."><ul><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Got a low taper fade and absolutely loved the result! Clean, sharp, and perfectly done. Highly recommend!</blockquote><p class="by"><i aria-hidden="true">J</i>John Lewis</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great service and attention to detail! Got my beard done and absolutely loved the results. Highly recommend this place!</blockquote><p class="by"><i aria-hidden="true">A</i>Amrit Aulakh</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great experience and cut! Highly recommend.</blockquote><p class="by"><i aria-hidden="true">P</i>Peter Boudreau</p></li><li><p class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</p><blockquote>Friendly staff. Good ethics and knows his stuff. Will definitely come back and recommend this place.</blockquote><p class="by"><i aria-hidden="true">D</i>dj ango</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Best cut by Arsh. Very friendly environment. Must recommended</blockquote><p class="by"><i aria-hidden="true">S</i>Sandeep Chouhan</p></li></ul><ul aria-hidden="true"><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Got a low taper fade and absolutely loved the result! Clean, sharp, and perfectly done. Highly recommend!</blockquote><p class="by"><i aria-hidden="true">J</i>John Lewis</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great service and attention to detail! Got my beard done and absolutely loved the results. Highly recommend this place!</blockquote><p class="by"><i aria-hidden="true">A</i>Amrit Aulakh</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Great experience and cut! Highly recommend.</blockquote><p class="by"><i aria-hidden="true">P</i>Peter Boudreau</p></li><li><p class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</p><blockquote>Friendly staff. Good ethics and knows his stuff. Will definitely come back and recommend this place.</blockquote><p class="by"><i aria-hidden="true">D</i>dj ango</p></li><li><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Best cut by Arsh. Very friendly environment. Must recommended</blockquote><p class="by"><i aria-hidden="true">S</i>Sandeep Chouhan</p></li></ul></div>
 </section>
 
-<section class="insta" id="instagram">
-  <!-- Placeholder photos: swap for real clips from @dartbarbershop. Until then the play button opens Instagram -->
-  <h2>More on<br><a href="https://www.instagram.com/dartbarbershop">@dartbarbershop</a></h2>
-  <ul class="reel5" aria-label="Photos from Dart"><li><button type="button" aria-label="Show photo 1 of 5"><img src="assets/insta/1.jpg" width="675" height="1200" loading="lazy" alt="Client smoothing back a finished cut"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.600v12.800l10.500-6.400z"/></svg></button></li><li><button type="button" aria-label="Show photo 2 of 5"><img src="assets/insta/2.jpg" width="675" height="1200" loading="lazy" alt="Client running his hands through a finished cut"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.600v12.800l10.500-6.400z"/></svg></button></li><li><button type="button" aria-label="Show photo 3 of 5"><img src="assets/insta/3.jpg" width="675" height="1200" loading="lazy" alt="Client with a finished cut and beard"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.600v12.800l10.500-6.400z"/></svg></button></li><li><button type="button" aria-label="Show photo 4 of 5"><img src="assets/insta/4.jpg" width="675" height="1200" loading="lazy" alt="Client in the chair during a clipper cut"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.600v12.800l10.500-6.400z"/></svg></button></li><li><button type="button" aria-label="Show photo 5 of 5"><img src="assets/insta/5.jpg" width="675" height="1200" loading="lazy" alt="Client with a swept-back cut"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.600v12.800l10.500-6.400z"/></svg></button></li></ul>
-</section>
 
 <section class="sec cream places" id="visit">
   <h2 class="h">Our shops</h2>
@@ -678,16 +751,15 @@ footer.base{padding-top:0}
       <p class="over">Dart Barbershop, Bedford</p>
       <h3>620 Nine Mile Dr, Unit 102</h3>
       <div class="go"><a href="https://book.dartbarbershop.ca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v15H4zM4 10h16M8.5 3v4.5M15.5 3v4.5M9 15.2l2.2 2.1 4-4.1"/></svg><span>Book now</span></a><a href="https://www.google.com/maps?cid=3955782293712256323"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c4.4-4.6 6.8-8 6.8-11.2a6.8 6.8 0 0 0-13.6 0c0 3.200 2.400 6.600 6.800 11.200z"/><circle cx="12" cy="10" r="2.500"/></svg><span>Get directions</span></a></div>
-      <a class="btn more" href="https://www.dartbarbershop.ca/barber-bedford-ns" aria-label="View details, Bedford">View details</a>
     </li>
     <li>
       <!-- Stand-in photo: swap for a real one of the Halifax shop -->
       <div class="pic soon"><p>Coming<br>soon</p></div>
       <p class="over">Dart Barbershop, Downtown Halifax</p>
       <h3>Address to be announced</h3>
-      <a class="btn more" href="https://www.dartbarbershop.ca/downtownhalifax" aria-label="View details, Downtown Halifax">View details</a>
     </li>
   </ul>
+  <a class="btn more" href="https://www.dartbarbershop.ca/barber-bedford-ns" aria-label="View shop details">View details</a>
 </section>
 
 <section class="sec faq" id="questions">
@@ -720,18 +792,13 @@ footer.base{padding-top:0}
 
 <script>
 (() => {
-  // Headline, and where the light falls (as a share of the wide photo, then the tall one)
-  const need = {words: ['Sit', 'down.'], wide: [.40, .22], tall: [.42, .20], size: .62};
-  const $ = q => document.querySelector(q), stage = $('.stage'), lit = $('.lit'), big = $('.big'), img = $('.photo img');
+  // Where the light falls (as a share of the wide photo, then the tall one)
+  const need = {wide: [.40, .22], tall: [.42, .20], size: .62};
+  const $ = q => document.querySelector(q), stage = $('.stage'), lit = $('.lit'), img = $('.photo img');
   const still = matchMedia('(prefers-reduced-motion:reduce)');
   let frame = 0;
   const now = {x: 0, y: 0, r: 0}, goal = {...now};
 
-  function write() {
-    let n = 0;
-    big.innerHTML = need.words.map(w => `<span class="row">${[...w].map(c => `<b style="--n:${n++}">${c}</b>`).join('')}</span>`).join('');
-    aim();
-  }
   function aim() {
     const w = stage.clientWidth, h = stage.clientHeight, tall = w <= h;
     // Find the hair or beard on the photo, whatever the crop
@@ -757,7 +824,7 @@ footer.base{padding-top:0}
   });
   matchMedia('(max-width:760px),(max-aspect-ratio:1/1)').addEventListener('change', () => sheet.open && sheet.close());
   addEventListener('resize', aim);
-  write();
+  aim();
 
   // Solid header once the first screen starts to leave
   // Phones get film. Each clip fades in over its own first frame, loads only when it is close, and rests when out of sight
@@ -774,9 +841,9 @@ footer.base{padding-top:0}
     [fits, still].forEach(q => q.addEventListener('change', run));
     document.addEventListener('visibilitychange', run); addEventListener('scroll', run, {passive: true}); addEventListener('resize', run); run();
   }
-  film($('.reel'), 'assets/video/hero-phone.mp4', '(max-aspect-ratio:1/1)', () => scrollY <= stage.offsetHeight);
+  film($('.reel'), 'assets/video/visit-slow.mp4', 'all', () => scrollY <= stage.offsetHeight);
 
-  const root = document.documentElement, big$ = [big, $('.copy')], photo = $('.photo');
+  const root = document.documentElement, big$ = [$('.copy')], photo = $('.photo');
   const story = $('.story'), tell = $('.tell'), pane = $('.window'), pic = $('.window img'), calm = still.matches;
   // Split the statement into words so each can light up in turn
   const words = [];
@@ -806,8 +873,7 @@ footer.base{padding-top:0}
     if (top.top < h && top.bottom > 0) {
       const t = tell.getBoundingClientRect(), from = h * .84, to = h * .62 - t.height, p = cap((from - t.top) / (from - to));
       words.forEach((w, i) => { w.style.opacity = mix(.16, 1, cap((p * (words.length + 5) - i) / 5)); });
-      const b = pane.getBoundingClientRect(), o = cap((h - b.top) / (h * .62)), e = 1 - (1 - o) * (1 - o);
-      pane.style.clipPath = `inset(0 ${mix(9, 0, e)}%)`;
+      const b = pane.getBoundingClientRect(), o = cap((h - b.top) / (h * .62));
       pic.style.transform = `translateY(${mix(-5, 0, o)}%) scale(${mix(1.22, 1, cap((h - b.top) / (h + b.height)))})`;
     }
   }
@@ -823,7 +889,7 @@ footer.base{padding-top:0}
     const tidy = () => { root.classList.remove('intro'); all.forEach(a => a.cancel()); };
     function end() {
       if (over) return; over = true;
-      tidy(); write();
+      tidy(); aim();
       history.scrollRestoration = 'auto';
       ['pointerdown', 'keydown', 'wheel'].forEach(t => removeEventListener(t, end)); removeEventListener('resize', turned);
     }
@@ -861,7 +927,6 @@ footer.base{padding-top:0}
     play($('.blades'), [{opacity: 1}, {opacity: 0}], {duration: 260, delay: go + 640, easing: 'ease-in'});
 
     // 4. Words and booking arrive last
-    play(big, [{opacity: 0}, {opacity: 1}], {duration: 1, delay: go + 620}).finished.then(() => { if (!over) write(); }, () => {});
     ['.copy h1', '.ctas', '.menu', '.links'].forEach((q, i) => {
       last = play($(q), [{opacity: 0, transform: i < 2 ? 'translateY(18px)' : 'none'}, {opacity: 1, transform: 'none'}], {duration: 450, delay: go + 700 + Math.min(i, 3) * 60, easing: settle});
     });
@@ -877,28 +942,41 @@ footer.base{padding-top:0}
   document.querySelectorAll('.hours [data-d]').forEach(r => r.classList.toggle('now', r.dataset.d.includes(day)));
 })();
 
-/* Instagram strip: size each photo by how close it is to the middle */
+/* Why Dart: four photos that change on their own. The bar fills, and when it is full the next one comes */
 (() => {
-  const strip = document.querySelector('.reel5'); if (!strip) return;
-  const cards = [...strip.children]; let queued = false;
+  const box = document.querySelector('.reasons'), slides = [...box.querySelectorAll('.slide')], steps = [...box.querySelectorAll('.steps button')], hold = box.querySelector('.hold');
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
-  const spot = c => c.offsetLeft - strip.offsetLeft + c.offsetWidth / 2 - strip.clientWidth / 2;
-  const size = () => { queued = false; for (const c of cards) {
-    const away = Math.min(1, Math.abs(spot(c) - strip.scrollLeft) / c.offsetWidth);
-    c.firstElementChild.style.setProperty('--s', (1 - away * .14).toFixed(3));
-    c.firstElementChild.style.setProperty('--p', Math.max(0, 1 - away * 2).toFixed(2)); } };
-  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(size); } };
-  let now = cards[2];
-  const rest = () => { strip.scrollLeft = spot(now); size(); };
-  strip.addEventListener('scroll', ask, {passive: true});
-  strip.addEventListener('scrollend', () => { now = cards.reduce((a, b) => Math.abs(spot(b) - strip.scrollLeft) < Math.abs(spot(a) - strip.scrollLeft) ? b : a); });
-  // Side photos slide to the middle; the middle one, with the play button, opens Instagram
-  cards.forEach(c => c.firstElementChild.addEventListener('click', () => {
-    if (Math.abs(spot(c) - strip.scrollLeft) < 12) return void open('https://www.instagram.com/dartbarbershop', '_blank', 'noopener');
-    strip.scrollTo({left: spot(c), behavior: calm.matches ? 'auto' : 'smooth'});
-  }));
-  new ResizeObserver(rest).observe(strip); rest();
+  let at = 0, stopped = calm.matches, near = false, down = null, swiped = false;
+  const sync = () => {
+    box.classList.toggle('still', stopped || !near || document.hidden);
+    box.classList.toggle('stopped', stopped); hold.setAttribute('aria-label', stopped ? 'Play' : 'Pause');
+  };
+  const show = n => {
+    at = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => { s.classList.toggle('on', i === at); s.inert = i !== at; });
+    steps.forEach((b, i) => { b.classList.toggle('on', i === at); i === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
+  };
+  box.addEventListener('animationend', e => { if (e.animationName === 'fill') show(at + 1); });
+  steps.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  hold.addEventListener('click', () => { stopped = !stopped; sync(); });
+  // Swipe, or drag with a mouse
+  box.addEventListener('pointerdown', e => { swiped = false; if (!e.button) down = {x: e.clientX, y: e.clientY}; });
+  addEventListener('pointerup', e => {
+    if (!down) return;
+    const x = e.clientX - down.x, y = e.clientY - down.y; down = null;
+    if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y)) { swiped = true; show(at + (x < 0 ? 1 : -1)); }
+  });
+  addEventListener('pointercancel', () => { down = null; });
+  box.addEventListener('dragstart', e => e.preventDefault());
+  box.addEventListener('click', e => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } }, true);
+  box.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) show(at + d); });
+  // It only runs while it is on screen; photos load a little before that
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; sync(); }, {threshold: .35}).observe(box);
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { box.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); o.disconnect(); } }, {rootMargin: '900px'}).observe(box);
+  document.addEventListener('visibilitychange', sync);
+  show(0); sync();
 })();
+
 
 /* Gallery and reviews: drift left on their own; drag or swipe to move them, tap to hold them still */
 document.querySelectorAll('.flow,.run').forEach(run => {
@@ -1008,9 +1086,67 @@ document.querySelectorAll('.flow,.run').forEach(run => {
   ['touchstart', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, stop, {passive: true}));
 })();
 
-/* Shops and barbers: a mouse can drag them too (fingers already swipe) */
-document.querySelectorAll('.two,.crew').forEach(row => {
+/* Barbers: one in focus, the ones beside them slightly blurred. Moves on by itself, in an endless loop */
+(() => {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; // plain sideways scrolling instead
+  const row = document.querySelector('.crew'), real = [...row.children], mouse = matchMedia('(hover:hover) and (pointer:fine)');
+  real.forEach(c => { const copy = c.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); row.append(copy); });
+  const cards = [...row.children], n = cards.length, stay = 3000, glide = 1000;
+  row.classList.add('live');
+  let at = 0, trip = null, drag = null, seen = false, held = false, over = false, rest = 0, last = 0, step = 1, moved = false;
+  const gone = i => ((i - at + n / 2) % n + n) % n - n / 2; // how many cards from the middle, going the short way round
+  const draw = () => cards.forEach((c, i) => {
+    const o = gone(i), far = Math.min(1, Math.abs(o));
+    c.style.transform = `translate3d(${(o * step).toFixed(1)}px,0,0)`;
+    c.style.filter = far > .02 ? `blur(${(far * 3).toFixed(2)}px)` : 'none';
+    c.style.opacity = (1 - far * .35).toFixed(3);
+    c.style.visibility = Math.abs(o) * step - step / 2 > row.clientWidth / 2 ? 'hidden' : ''; // off screen: nothing to draw
+  });
+  const fit = () => { step = cards[0].offsetWidth + parseFloat(getComputedStyle(row).columnGap || 16); draw(); };
+  const go = (to, ms = glide) => { trip = {from: at, to, t: performance.now(), ms}; rest = 0; };
+  const tick = t => {
+    const dt = Math.min(60, t - last || 16); last = t;
+    if (trip) {
+      const k = Math.min(1, (t - trip.t) / trip.ms), e = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2;
+      at = trip.from + (trip.to - trip.from) * Math.max(0, e); if (k === 1) { at = ((trip.to % n) + n) % n; trip = null; } draw();
+    } else if (seen && !drag && !held && !(over && mouse.matches) && !row.matches(':focus-visible')) {
+      rest += dt; if (rest > stay) go(at + 1);
+    }
+    requestAnimationFrame(tick);
+  };
+  row.addEventListener('dragstart', e => e.preventDefault());
+  row.addEventListener('pointerenter', () => { over = true; }); row.addEventListener('pointerleave', () => { over = false; });
+  row.addEventListener('pointerdown', e => { if (e.button) return; moved = false; trip = null; drag = {id: e.pointerId, x: e.clientX, from: at}; });
+  row.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = e.clientX - drag.x; if (!moved && Math.abs(d) < 6) return;
+    if (!moved) { moved = true; row.classList.add('pull'); try { row.setPointerCapture(e.pointerId); } catch {} }
+    at = drag.from - d / step; draw();
+  });
+  const drop = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const way = at - drag.from, from = Math.round(drag.from); drag = null; row.classList.remove('pull');
+    if (moved) return go(Math.abs(way) > .08 ? (way > 0 ? Math.max(from + 1, Math.round(at)) : Math.min(from - 1, Math.round(at))) : from, 500);
+    if (at !== Math.round(at)) go(Math.round(at), 400);
+    if (e.type !== 'pointerup') return;
+    // Tap a barber at the side to bring them in; tap the middle one to pause or carry on
+    const mid = row.getBoundingClientRect(), off = Math.round((e.clientX - mid.left - mid.width / 2) / step);
+    if (off) go(Math.round(at) + off, 700); else { held = !held; rest = 0; }
+  };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  row.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { e.preventDefault(); go(Math.round(at) + d, 600); } });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, {threshold: .4}).observe(row);
+  new ResizeObserver(fit).observe(row); fit(); requestAnimationFrame(tick);
+})();
+
+/* Shops: a mouse can drag them too (fingers already swipe) */
+document.querySelectorAll('.two,.crew:not(.live)').forEach(row => {
   let drag = null, moved = false;
+  // The barbers open on the middle card, with the others showing on both sides
+  if (row.classList.contains('crew')) {
+    let wide = 0;
+    new ResizeObserver(() => { if (row.clientWidth === wide) return; wide = row.clientWidth; row.scrollTo({left: (row.scrollWidth - wide) / 2, behavior: 'instant'}); }).observe(row);
+  }
   row.addEventListener('dragstart', e => e.preventDefault());
   row.addEventListener('pointerdown', e => { moved = false; if (e.pointerType === 'mouse' && !e.button) drag = {x: e.clientX, from: row.scrollLeft, v: 0, at: e.clientX}; });
   addEventListener('pointermove', e => {
@@ -1025,7 +1161,8 @@ document.querySelectorAll('.two,.crew').forEach(row => {
     const d = drag; drag = null; if (!moved) return;
     // Settle on the next card in the direction of the pull
     const pad = parseFloat(getComputedStyle(row).scrollPaddingLeft) || 0, max = row.scrollWidth - row.clientWidth;
-    const stops = [...row.children].map(c => Math.min(max, c.offsetLeft - row.offsetLeft - pad)), way = row.scrollLeft - d.from;
+    const mid = row.classList.contains('crew');
+    const stops = [...row.children].map(c => Math.min(max, c.offsetLeft - row.offsetLeft - (mid ? (row.clientWidth - c.offsetWidth) / 2 : pad))), way = row.scrollLeft - d.from;
     const near = Math.abs(way) > 16 ? stops.filter(s => way > 0 ? s >= row.scrollLeft - 1 : s <= row.scrollLeft + 1) : stops;
     const to = (near.length ? near : stops).reduce((a, b) => Math.abs(b - row.scrollLeft) < Math.abs(a - row.scrollLeft) ? b : a);
     const free = () => row.classList.remove('pull');
@@ -1042,27 +1179,21 @@ document.querySelectorAll('.two,.crew').forEach(row => {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const all = q => [...document.querySelectorAll(q)], cap = n => Math.min(1, Math.max(0, n));
 
-  // Reasons light up one by one, like the About text
-  const rows = all('#why .vals li'); let due = 0;
-  const scene = () => {
-    due = 0; const h = innerHeight;
-    rows.forEach(r => { const b = r.getBoundingClientRect(); r.style.opacity = (.2 + .8 * cap((h * .9 - b.top) / (h * .2))).toFixed(3); });
-  };
-  const ask = () => { if (!due) due = requestAnimationFrame(scene); };
-  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask); scene();
-
-  // White to blue: the background changes behind the barbers as the gallery arrives, and back again
-  const room = document.querySelector('#gallery'), team = document.querySelector('#team'), both = [team, room];
-  let blue = null, shift = [];
+  // White to navy as the barbers arrive, and back to white for the gallery. All three sections change together, so no edge shows
+  const team = document.querySelector('#team'), room = document.querySelector('#gallery'), set = [document.querySelector('#services'), team, room];
+  let blue = null, shift = [], wide = 0, tall = 0;
   const watch = () => {
-    const top = room.getBoundingClientRect().top / innerHeight, edge = team.getBoundingClientRect().top;
-    const next = top < (blue ? .9 : .7) && edge < (blue ? 260 : 80);
+    if (innerWidth !== wide) { wide = innerWidth; tall = innerHeight; } // a phone's address bar sliding away must not count
+    const h = tall, a = team.getBoundingClientRect().top / h, b = room.getBoundingClientRect().top / h;
+    const next = a < (blue ? .7 : .6) && b > (blue ? .45 : .55);
+    // The barbers fade in once the navy is there, and fade out again before it leaves on the way back up
+    if (next || b <= .55) team.classList.add('met'); else if (a >= .6) team.classList.remove('met');
     if (next === blue) return;
-    const from = getComputedStyle(room).backgroundColor, first = blue === null; blue = next;
-    shift.forEach(a => a.cancel()); both.forEach(e => e.classList.toggle('lamp', blue));
-    if (!first) shift = both.map(e => e.animate([{backgroundColor: from}, {backgroundColor: blue ? '#001323' : '#fff'}], {duration: 800, easing: 'ease-in-out'}));
+    const from = getComputedStyle(team).backgroundColor, first = blue === null; blue = next;
+    shift.forEach(s => s.cancel()); set.forEach(e => e.classList.toggle('lamp', blue));
+    if (!first) shift = set.map(e => e.animate([{backgroundColor: from}, {backgroundColor: blue ? '#001323' : '#fff'}], {duration: 800, easing: 'ease-in-out'}));
   };
-  room.classList.add('flips'); watch(); addEventListener('scroll', watch, {passive: true}); addEventListener('resize', watch);
+  team.classList.add('enter'); watch(); addEventListener('scroll', watch, {passive: true}); addEventListener('resize', watch);
 
   // Answers unfold and fold away
   all('.faq details').forEach(d => {
