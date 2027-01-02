@@ -738,6 +738,13 @@ html:not(.scrolled) .sheet{padding-top:calc(var(--deal) + 20px)}
 /* Pick your service is always white and Meet the barbers always navy: fixed colours, nothing fades */
 html body #services{background:#fff}
 html body #services+#team{margin-top:0;padding-top:var(--rise);background:var(--night);color:#fff}html body #team :is(.h,h3,p){color:#fff}
+/* Hero film on phones: the picture ends above the words, so the face sits high and clear of the dark fade */
+@media (max-aspect-ratio:1/1){
+  .reel,.photo img{height:80%;object-position:50% 0}
+  .photo::after{background:linear-gradient(rgb(0 19 35/.6),transparent 20%),linear-gradient(transparent 44%,rgb(0 19 35/.6) 60%,var(--night) 78%)}
+}
+/* Wide screens: darker corner behind the words and buttons, as the new clips are brighter there */
+@media (min-aspect-ratio:1001/1000){.photo img,.reel{object-position:50% 42%}.photo::after{background:linear-gradient(90deg,var(--night) 44%,rgb(0 19 35/.5) 58%,transparent 76%),linear-gradient(rgb(0 19 35/.6),transparent 22%),radial-gradient(44vw 52vh at 88% 100%,rgb(0 19 35/.92) 35%,transparent),linear-gradient(transparent 60%,rgb(0 19 35/.7))}}
 </style>
 </head>
 <body>
@@ -758,8 +765,8 @@ html body #services+#team{margin-top:0;padding-top:var(--rise);background:var(--
 <div class="open">
 <section class="stage">
   <div class="photo">
-    <picture><img src="assets/video/visit-steady.jpg" width="720" height="1280" alt="A Dart barber blow-drying a client’s finished cut" fetchpriority="high"></picture>
-    <div class="lit" aria-hidden="true"><picture><img src="assets/video/visit-steady.jpg" alt=""></picture></div>
+    <picture><img src="assets/video/full-visit.jpg" width="720" height="1280" alt="A Dart barber misting a client’s hair before the cut" fetchpriority="high"></picture>
+    <div class="lit" aria-hidden="true"><picture><img src="assets/video/full-visit.jpg" alt=""></picture></div>
     <video class="reel" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
   </div>
   <p class="big" aria-hidden="true"></p>
@@ -991,7 +998,7 @@ if (window.gsap && window.Lenis && !matchMedia('(prefers-reduced-motion:reduce)'
     [fits, still].forEach(q => q.addEventListener('change', run));
     document.addEventListener('visibilitychange', run); addEventListener('scroll', run, {passive: true}); addEventListener('resize', run); run();
   }
-  film($('.reel'), 'assets/video/visit-steady.mp4', 'all', () => scrollY <= stage.offsetHeight);
+  film($('.reel'), 'assets/video/full-visit.mp4', 'all', () => scrollY <= stage.offsetHeight);
 
   const root = document.documentElement, big$ = [big, $('.copy')], photo = $('.photo');
   const story = $('.story'), tell = $('.tell'), pane = $('.window'), pic = $('.window img'), calm = still.matches;
